@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.2</title>
+<title>QMAS Design System — files14.4</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,13 +150,13 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.2</span>
+    <span class="tag">QMAS Design System · files14.4</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.2/</span>
-      <span><strong>Source file:</strong> SKILL-v14.2-final.md</span>
-      <span><strong>Last synced:</strong> 2026-08-07</span>
+      <span><strong>Source folder:</strong> files14.4/</span>
+      <span><strong>Source file:</strong> SKILL-v14.4-final.md</span>
+      <span><strong>Last synced:</strong> 2026-10-28</span>
     </div>
   </div>
   <article class="content">
@@ -676,11 +676,110 @@ Layer 1: #F5F5F5                       → Page canvas (colorBgLayout)
 </ol>
 <p>For literally any other QMAS page — list, detail, create-form, dashboard, settings, anything — Header + Sider are required.</p>
 <h3 id="canonical-figma-source">Canonical Figma source</h3>
+<p>All shell parts live in file <code>T9HItYJ1nxXEJPiVF5xdxM</code>, page <code>✅ Qmas Component</code>, section <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13471-308">nev and top bar</a>. Two composed previews show the correct fit — copy them, don't re-derive:
+<a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13475-427">Shell / Collapsed (sider 64 + top bar 1376)</a> · <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13475-531">Shell / Expanded (sider 260 + top bar 1180)</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Node</th>
+<th>Key (<code>importComponentByKeyAsync</code>)</th>
+<th>Default size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Header</strong> "Top bar latest"</td>
+<td><a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=10754-29155">10754:29155</a></td>
+<td><code>55828f969e61169f99efe12c8ac9ee29ae591d93</code></td>
+<td>1376 × 44 (= 1440 − 64)</td>
+</tr>
+<tr>
+<td><strong>Left Nav — collapsed</strong> "side bar latest"</td>
+<td><a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=10754-29156">10754:29156</a></td>
+<td><code>b699ab5db58bef618d8b213738d61e9409962b69</code></td>
+<td>64 × full height</td>
+</tr>
+<tr>
+<td><strong>Left Nav — expanded</strong> "side bar expand"</td>
+<td><a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13359-173">13359:173</a></td>
+<td><code>be294afc9d04cc1d82b03eb598e5cd69d9a836b3</code></td>
+<td>260 × full height</td>
+</tr>
+<tr>
+<td>Nav item set <code>Navigation/Left/Control</code></td>
+<td>remote set</td>
+<td>— (comes inside the siders)</td>
+<td>68 × 44 icon-only / 260 × 44 with label</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>Header</strong> → Node <code>10754:29155</code> in <code>T9HItYJ1nxXEJPiVF5xdxM</code>. Default state: 1344 × 44, white surface, QMAS logo (60 × 24) left, 4 utility icons (chat / bell / settings / help, 24 × 24 each, 10-px padding, 24-px gap) + user name + email + 32 × 32 avatar (navy-100 circle) on the right.</li>
-<li><strong>Left Navigation</strong> → Node <code>10754:29156</code>. Default state: 64 × full-height, navy-400 background. Hamburger toggle at top, three icon groups separated by hairline dividers (white at 1 px), each nav item 24 × 24 icon inside an 8-px-radius button with 22 × 10 padding. Active item full opacity; idle items 32 % opacity.</li>
+<li><strong>Header</strong> — white surface (<code>colorBgContainer</code>), QMAS logo (60 × 24) left, 4 utility icons (chat / bell / settings / help, 24 × 24, 10-px padding, 24-px gap) + user name + email + 32 × 32 avatar (navy-100 circle) right. Auto-layout <code>SPACE_BETWEEN</code>, 24-px side padding.</li>
+<li>
+<p><strong>Left Nav</strong> — navy-400 background. Hamburger in the header row, three groups separated by 1-px dividers. Active item full opacity with a 4-px left bar; idle items 32 % opacity. Expanded nav shows the QMAS logo next to the hamburger and Title Case labels.</p>
+</li>
+<li>
+<p><strong>Shell icons</strong> — every nav / top-bar glyph is a LOCAL v6 component in section <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13471-217">qmas icon</a> (<code>home</code>, <code>supplier  &amp; factory</code>, <code>Product Mgt</code>, <code>Testplan</code>, <code>Product Testing</code>, <code>QC inspeciton</code>, <code>Internal QC</code>, <code>Factory audit</code>, <code>Doc review</code>, <code>Icon</code> = PO DoC ship, <code>message</code>, <code>notification</code>, <code>setting</code>, <code>qna</code>), fills bound to <code>colorIcon</code>. Hamburger = Ant <code>Outlined/menu</code> (20 × 20), avatar glyph = <code>Outlined/user</code>. On the navy sider recolour instances to <code>colorTextLightSolid</code>; dimming comes from the control's 32 % opacity. <strong>Never use the v2.1 <code>Icon/Base</code> set</strong> — since 2026-10-28 the shell has none left.</p>
+</li>
 </ul>
 <p>Always pull the live structure with <code>get_design_context</code> on those node IDs before building — don't rebuild from memory.</p>
+<h3 id="shell-alignment-spec-sider-and-top-bar-share-one-grid-fixed-2026-10-28">Shell alignment spec — sider and top bar share ONE grid (fixed 2026-10-28)</h3>
+<p>The sider and the top bar used to be built on different grids (hamburger centred at y 32, logo at y 28, top bar centred at y 22; first-group items 6 px apart, other groups 2 px; expanded rows 40 / 56 / 44 high), so they never lined up. These numbers are now canonical — in Figma <strong>and</strong> in HTML / React:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header row height</td>
+<td><strong>44</strong> — top bar height; the sider's hamburger row uses the same 44</td>
+</tr>
+<tr>
+<td>Vertical centre of everything in the header row</td>
+<td><strong>y 22</strong> — sider hamburger (20 × 20 at y 12), expanded-sider logo (60 × 24 at y 10), top-bar logo and icons</td>
+</tr>
+<tr>
+<td>Top bar position</td>
+<td>x = sider width (64 or 260), y 0; width = frame width − sider width</td>
+</tr>
+<tr>
+<td>Nav list start</td>
+<td><strong>y 56</strong> (44 + 12)</td>
+</tr>
+<tr>
+<td>Nav row height</td>
+<td><strong>44 for every row</strong> — the active row and two-line labels too (two-line label: padding 4 / 4)</td>
+</tr>
+<tr>
+<td>Gap between rows in a group</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>Divider</td>
+<td>1 px, <strong>4 above and 4 below</strong>, x 0, full sider width (64 / 260) — never a 65-px line poking out</td>
+</tr>
+<tr>
+<td>Row positions (both states)</td>
+<td>Home 56 · Supplier / Factory 102 · Product 148 · divider 196 · Test Plan 200 · divider 248 · group 3 from 252</td>
+</tr>
+<tr>
+<td>Icon column</td>
+<td>collapsed: icon x 20 (centred in 64; the 68-wide control sits at x −2) · expanded: icon x 22</td>
+</tr>
+<tr>
+<td>Logo</td>
+<td>collapsed state → logo lives in the <strong>top bar</strong>; expanded state → logo lives in the <strong>sider</strong>, so hide the top-bar logo</td>
+</tr>
+</tbody>
+</table>
+<p>Figma gotchas met while fixing this:
+- Hide the top-bar logo by hiding the <strong>logo instance inside</strong> <code>Frame 554987136</code>, NOT the wrapper frame — with the wrapper gone the <code>SPACE_BETWEEN</code> row has one child and the right-hand actions jump to the left.
+- <code>use_figma</code> runs with <code>figma.skipInvisibleInstanceChildren = true</code>: hidden layers inside an instance disappear from <code>children</code> / <code>findOne</code>, so index-based lookups silently hit the wrong node. Set it to <code>false</code> before touching hidden instance layers.
+- Resize the sider <strong>instance</strong> to the frame height (<code>resize(64, h)</code> / <code>resize(260, h)</code>); the collapsed main component is 2448 tall.</p>
 <h3 id="brand-layer-color-tokens-these-are-separate-from-the-ant-design-qmas-tokens-they-live-above-the-design-system">Brand layer color tokens (these are SEPARATE from the Ant Design QMAS tokens — they live above the design system)</h3>
 <p>The shell uses a <strong>Brand layer</strong> that v12 / v13 did NOT document. Keep both layers straight in your head:</p>
 <div class="codehilite"><pre><span></span><code>Layer 1 — Brand (used by App Shell: Header, Sider, top-bar avatar etc.)
@@ -707,23 +806,25 @@ Body/Body 3 - Regular  → Roboto Regular, 12px, lineHeight 16, letterSpacing 0.
 
 <h3 id="required-react-structure">Required React structure</h3>
 <p>The full template lives in <code>references/components.md</code> under "App Shell — Header + Sider". The minimum every page must follow:</p>
-<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Layout</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;antd&#39;</span><span class="p">;</span>
+<div class="codehilite"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">useState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;react&#39;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Layout</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;antd&#39;</span><span class="p">;</span>
 <span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Header</span><span class="p">,</span><span class="w"> </span><span class="nx">Sider</span><span class="p">,</span><span class="w"> </span><span class="nx">Content</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Layout</span><span class="p">;</span>
 
 <span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">PageShell</span><span class="p">({</span><span class="w"> </span><span class="nx">children</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">children</span><span class="o">:</span><span class="w"> </span><span class="kt">React.ReactNode</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">collapsed</span><span class="p">,</span><span class="w"> </span><span class="nx">setCollapsed</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="p">&lt;</span><span class="nt">Layout</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">minHeight</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;100vh&#39;</span><span class="w"> </span><span class="p">}}&gt;</span>
 <span class="w">      </span><span class="p">&lt;</span><span class="nt">Sider</span>
-<span class="w">        </span><span class="na">width</span><span class="o">=</span><span class="p">{</span><span class="mf">64</span><span class="p">}</span><span class="w">                        </span><span class="err">/*</span><span class="w"> </span><span class="na">exact</span><span class="w"> </span><span class="na">Figma</span><span class="w"> </span><span class="na">value</span><span class="w"> </span><span class="err">*/</span>
-<span class="w">        </span><span class="na">collapsedWidth</span><span class="o">=</span><span class="p">{</span><span class="mf">64</span><span class="p">}</span>
-<span class="w">        </span><span class="na">collapsed</span>
+<span class="w">        </span><span class="na">width</span><span class="o">=</span><span class="p">{</span><span class="mf">260</span><span class="p">}</span><span class="w">                       </span><span class="err">/*</span><span class="w"> </span><span class="na">expanded</span><span class="w"> </span><span class="err">—</span><span class="w"> </span><span class="na">Figma</span><span class="w"> </span><span class="na">13359</span><span class="err">:</span><span class="na">173</span><span class="w"> </span><span class="err">*/</span>
+<span class="w">        </span><span class="na">collapsedWidth</span><span class="o">=</span><span class="p">{</span><span class="mf">64</span><span class="p">}</span><span class="w">               </span><span class="err">/*</span><span class="w"> </span><span class="na">collapsed</span><span class="w"> </span><span class="err">—</span><span class="w"> </span><span class="na">Figma</span><span class="w"> </span><span class="na">10754</span><span class="err">:</span><span class="na">29156</span><span class="w"> </span><span class="err">*/</span>
+<span class="w">        </span><span class="na">collapsible</span><span class="w"> </span><span class="na">collapsed</span><span class="o">=</span><span class="p">{</span><span class="nx">collapsed</span><span class="p">}</span><span class="w"> </span><span class="na">trigger</span><span class="o">=</span><span class="p">{</span><span class="kc">null</span><span class="p">}</span><span class="w">  </span><span class="err">/*</span><span class="w"> </span><span class="na">hamburger</span><span class="w"> </span><span class="na">in</span><span class="w"> </span><span class="na">the</span><span class="w"> </span><span class="na">44</span><span class="err">-</span><span class="na">px</span><span class="w"> </span><span class="na">header</span><span class="w"> </span><span class="na">row</span><span class="w"> </span><span class="na">toggles</span><span class="w"> </span><span class="na">it</span><span class="w"> </span><span class="err">*/</span>
 <span class="w">        </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#1950AE&#39;</span><span class="w"> </span><span class="p">}}</span><span class="w"> </span><span class="err">/*</span><span class="w"> </span><span class="na">Brand</span><span class="w"> </span><span class="na">colours</span><span class="err">/</span><span class="na">navy</span><span class="err">-</span><span class="na">400</span><span class="w"> </span><span class="err">*</span><span class="p">/</span>
       <span class="p">&gt;</span>
 <span class="w">        </span><span class="p">&lt;</span><span class="nt">QmasLeftNav</span><span class="w"> </span><span class="p">/&gt;</span><span class="w">                   </span><span class="p">{</span><span class="cm">/* see references/components.md */</span><span class="p">}</span>
 <span class="w">      </span><span class="p">&lt;/</span><span class="nt">Sider</span><span class="p">&gt;</span>
 <span class="w">      </span><span class="p">&lt;</span><span class="nt">Layout</span><span class="p">&gt;</span>
 <span class="w">        </span><span class="p">&lt;</span><span class="nt">Header</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#FFFFFF&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="kt">44</span><span class="p">,</span><span class="w"> </span><span class="nx">padding</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;0 24px&#39;</span><span class="w"> </span><span class="p">}}&gt;</span>
-<span class="w">          </span><span class="p">&lt;</span><span class="nt">QmasTopBar</span><span class="w"> </span><span class="p">/&gt;</span><span class="w">                  </span><span class="p">{</span><span class="cm">/* see references/components.md */</span><span class="p">}</span>
+<span class="w">          </span><span class="p">&lt;</span><span class="nt">QmasTopBar</span><span class="w"> </span><span class="na">showLogo</span><span class="o">=</span><span class="p">{</span><span class="nx">collapsed</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span><span class="w">  </span><span class="p">{</span><span class="cm">/* expanded sider carries the logo */</span><span class="p">}</span><span class="w">                  </span><span class="p">{</span><span class="cm">/* see references/components.md */</span><span class="p">}</span>
 <span class="w">        </span><span class="p">&lt;/</span><span class="nt">Header</span><span class="p">&gt;</span>
 <span class="w">        </span><span class="p">&lt;</span><span class="nt">Content</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#F5F5F5&#39;</span><span class="w"> </span><span class="cm">/* colorBgLayout */</span><span class="w"> </span><span class="p">}}&gt;</span>
 <span class="w">          </span><span class="p">{</span><span class="nx">children</span><span class="p">}</span>
@@ -740,14 +841,21 @@ Body/Body 3 - Regular  → Roboto Regular, 12px, lineHeight 16, letterSpacing 0.
 <span class="c1">// Marco maintains these — never rebuild them from scratch.</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">QMAS_SHELL_KEYS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">Header</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;55828f969e61169f99efe12c8ac9ee29ae591d93&#39;</span><span class="p">,</span><span class="w">  </span><span class="c1">// &quot;Top bar latest&quot;  (node 10754:29155)</span>
-<span class="w">  </span><span class="nx">Sider</span><span class="o">:</span><span class="w">  </span><span class="s1">&#39;b699ab5db58bef618d8b213738d61e9409962b69&#39;</span><span class="p">,</span><span class="w">  </span><span class="c1">// &quot;side bar latest&quot; (node 10754:29156)</span>
+<span class="w">  </span><span class="nx">Sider</span><span class="o">:</span><span class="w">  </span><span class="s1">&#39;b699ab5db58bef618d8b213738d61e9409962b69&#39;</span><span class="p">,</span><span class="w">  </span><span class="c1">// &quot;side bar latest&quot; (node 10754:29156) — collapsed, 64 wide</span>
+<span class="w">  </span><span class="nx">SiderExpanded</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;be294afc9d04cc1d82b03eb598e5cd69d9a836b3&#39;</span><span class="p">,</span><span class="w">  </span><span class="c1">// &quot;side bar expand&quot; (node 13359:173) — 260 wide</span>
 <span class="p">};</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">headerComp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">figma</span><span class="p">.</span><span class="nx">importComponentByKeyAsync</span><span class="p">(</span><span class="nx">QMAS_SHELL_KEYS</span><span class="p">.</span><span class="nx">Header</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">headerComp</span><span class="p">.</span><span class="nx">createInstance</span><span class="p">();</span><span class="w">   </span><span class="c1">// 1344 × 44 — resize width to frame width</span>
-
+<span class="kd">const</span><span class="w"> </span><span class="nx">siderW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">64</span><span class="p">;</span><span class="w">                             </span><span class="c1">// 260 for the expanded state (use SiderExpanded)</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">siderComp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">figma</span><span class="p">.</span><span class="nx">importComponentByKeyAsync</span><span class="p">(</span><span class="nx">QMAS_SHELL_KEYS</span><span class="p">.</span><span class="nx">Sider</span><span class="p">);</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">sider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">siderComp</span><span class="p">.</span><span class="nx">createInstance</span><span class="p">();</span><span class="w">     </span><span class="c1">// 64 × full-height — resize(64, frameHeight)</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">sider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">siderComp</span><span class="p">.</span><span class="nx">createInstance</span><span class="p">();</span>
+<span class="nx">frame</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">sider</span><span class="p">);</span><span class="w"> </span><span class="nx">sider</span><span class="p">.</span><span class="nx">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">sider</span><span class="p">.</span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="nx">sider</span><span class="p">.</span><span class="nx">resize</span><span class="p">(</span><span class="nx">siderW</span><span class="p">,</span><span class="w"> </span><span class="nx">frame</span><span class="p">.</span><span class="nx">height</span><span class="p">);</span><span class="w">            </span><span class="c1">// main component is 2448 tall — always resize</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">headerComp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">figma</span><span class="p">.</span><span class="nx">importComponentByKeyAsync</span><span class="p">(</span><span class="nx">QMAS_SHELL_KEYS</span><span class="p">.</span><span class="nx">Header</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">headerComp</span><span class="p">.</span><span class="nx">createInstance</span><span class="p">();</span><span class="w">    </span><span class="c1">// 1376 × 44</span>
+<span class="nx">frame</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">header</span><span class="p">);</span><span class="w"> </span><span class="nx">header</span><span class="p">.</span><span class="nx">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">siderW</span><span class="p">;</span><span class="w"> </span><span class="nx">header</span><span class="p">.</span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// starts where the sider ends</span>
+<span class="nx">header</span><span class="p">.</span><span class="nx">resize</span><span class="p">(</span><span class="nx">frame</span><span class="p">.</span><span class="nx">width</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">siderW</span><span class="p">,</span><span class="w"> </span><span class="mf">44</span><span class="p">);</span>
+<span class="c1">// Expanded state only: hide the logo INSTANCE inside the header&#39;s logo frame (not the frame).</span>
 </code></pre></div>
 
 <h3 id="title-case-still-applies-inside-the-shell">Title Case still applies inside the shell</h3>
@@ -947,6 +1055,20 @@ Removing or adding a column then re-flows automatically. <strong>Never hand-redi
 <li>Set <code>layoutSizingHorizontal = 'FILL'</code> <strong>after</strong> <code>appendChild</code>, and after any <code>resize()</code>.</li>
 </ul>
 <hr />
+<h2 id="mandatory-rule-12-every-figma-frame-you-mention-gets-a-link">MANDATORY RULE 12 — Every Figma frame you mention gets a link</h2>
+<p>Whenever a reply to Marco names a Figma <strong>frame, section, page, dialog, component or node</strong>, write it as a clickable markdown link — <strong>never a bare node id</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">[</span><span class="n">Frame</span><span class="w"> </span><span class="n">name</span><span class="p">](</span><span class="n">https</span><span class="o">:</span><span class="c1">//www.figma.com/design/&lt;fileKey&gt;/&lt;FileName&gt;?node-id=&lt;id with &quot;:&quot; → &quot;-&quot;&gt;)</span>
+</code></pre></div>
+
+<p>e.g. <code>[Create QR Code](https://www.figma.com/design/SinFlht5EP1YIHTjKcSFj2/PM-Table---Create-flow---Document-Tab-----Latest?node-id=9742-110177)</code>.</p>
+<ul>
+<li>Applies to <strong>every</strong> reply — design audits, reviews, answers, progress notes — not only a final hand-off summary and not only when generating into Figma.</li>
+<li>In tables, the link goes <strong>in the cell</strong>. One link per problem location; for repeated problems, link one or two representative nodes.</li>
+<li>Library references get links too (e.g. the Header / Sider / canonical table in the token file).</li>
+<li>Before sending, scan the reply for node ids (<code>1234:5678</code>) and frame names and wrap each one.</li>
+</ul>
+<p><strong>Why:</strong> Marco has to click through to check each frame; bare ids slow him down (Marco, 2026-10-16: 「你每次講 frame 應該要有 hyper link」). The rule first lived only in the generate-ui-to-figma skills, so an audit-only session missed it (2026-10-21).</p>
+<hr />
 <h2 id="configprovider-app-root-setup-react">ConfigProvider — app root setup (React)</h2>
 <div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">qmasTheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -1014,13 +1136,16 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 13. Are descriptions / helper text / placeholders / real data (names, emails, dates, IDs, supplier names) / emails / URLs kept in their <strong>original</strong> case (i.e. NOT title-cased)?
 14. Are acronyms (<code>QC</code>, <code>IQC</code>, <code>QMAS</code>, <code>TCF</code>, <code>PO</code>, <code>ID</code>, <code>ECD</code>, <code>PM</code>, …) preserved as <strong>all-caps</strong> — and did I write characters in the final cased form rather than using <code>textCase = 'TITLE'</code> (Figma) or <code>text-transform: capitalize</code> (CSS)?</p>
 <p><strong>App shell (Rule 10)</strong>
-15. Is the page wrapped in <code>&lt;Layout&gt;</code> with <strong>both</strong> <code>&lt;Header&gt;</code> (node <code>10754:29155</code>) and <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>) present in the DOM? — UNLESS this is a login / auth page, or a Modal / Drawer / Popover (which still leaves the shell in the DOM underneath).
+15. Is the page wrapped in <code>&lt;Layout&gt;</code> with <strong>both</strong> <code>&lt;Header&gt;</code> (node <code>10754:29155</code>) and the <code>&lt;Sider&gt;</code> (collapsed 64 = node <code>10754:29156</code>, expanded 260 = node <code>13359:173</code>) present in the DOM? — UNLESS this is a login / auth page, or a Modal / Drawer / Popover (which still leaves the shell in the DOM underneath).
 16. Are the shell's colors sourced from the <strong>Brand layer</strong> (navy-400 <code>#1950AE</code> sider bg, text-600 <code>#232B3A</code>, text-300 <code>#8991A0</code>, navy-100 <code>#E5ECF6</code>, white header) — NOT from Ant Design tokens?
-17. Is the header user name in original case (real data), the email lowercase, and any nav-item / header-dropdown labels in <strong>Title Case</strong> (Rule 9)?</p>
+17. Is the header user name in original case (real data), the email lowercase, and any nav-item / header-dropdown labels in <strong>Title Case</strong> (Rule 9)?
+18. Does the shell follow the <strong>alignment spec</strong>: top bar starts at x = sider width with width = frame − sider; hamburger / logos / top-bar icons all centred at y 22; nav list from y 56; every row 44 with 2-px gaps; dividers 4 / 1 / 4 at full sider width; only ONE logo on screen?</p>
 <p><strong>Data tables (Rule 11)</strong>
-18. If this screen has a table: did I copy a frame from <code>Table — QMAS Composed Patterns &amp; States</code> rather than hand-building one — with header 48h / rows 78h, padding 14/16, card padding 0, exactly ONE FILL column, and the last row's bottom border removed?
-19. Are Status = <strong>Tag</strong> (outlined + preset colour), the row action = a bare <strong><code>Outlined/ellipsis</code></strong>, and pagination = the real <strong>Pagination</strong> component — and have I designed the search / filter / sort / empty / loading / selection states this flow can actually reach?</p>
-<p>If all 19 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
+19. If this screen has a table: did I copy a frame from <code>Table — QMAS Composed Patterns &amp; States</code> rather than hand-building one — with header 48h / rows 78h, padding 14/16, card padding 0, exactly ONE FILL column, and the last row's bottom border removed?
+20. Are Status = <strong>Tag</strong> (outlined + preset colour), the row action = a bare <strong><code>Outlined/ellipsis</code></strong>, and pagination = the real <strong>Pagination</strong> component — and have I designed the search / filter / sort / empty / loading / selection states this flow can actually reach?</p>
+<p><strong>Replies (Rule 12)</strong>
+21. Does every Figma frame / section / node named in my reply appear as a clickable <code>figma.com/design/…?node-id=</code> link — no bare node ids?</p>
+<p>If all 21 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
 <hr />
 <h2 id="figma-source-files">Figma source files</h2>
 <ul>
@@ -1028,16 +1153,18 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Live reference (primary):</strong> <code>Us5oOt7YbHQVpQrQCLtyJG</code> (Design MD reference)</li>
 <li><strong>Icons:</strong> Node <code>65:142</code></li>
 <li><strong>Header:</strong> Node <code>10754:29155</code></li>
-<li><strong>Sidebar:</strong> Node <code>10754:29156</code></li>
+<li><strong>Sidebar:</strong> Node <code>10754:29156</code> (collapsed) · <code>13359:173</code> (expanded) · shell previews <code>13475:427</code> / <code>13475:531</code> in section <code>13471:308</code></li>
 <li><strong>Canonical table (Rule 11):</strong> page <code>↪ Table</code> (<code>131:1680</code>), section <code>Table — QMAS Composed Patterns &amp; States</code> (<code>13444:10442</code>) — 11 state frames + spec card</li>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-08-07</strong> (v14.2 — added <strong>MANDATORY RULE 11: Data Tables</strong>. Tables were the worst-drifting QMAS surface: every designer hand-built one, so geometry, status chips, row actions and pagination all diverged. Rule 11 fixes the anatomy (wrapper 24/16 → Toolbar 40 → Filter Bar 48 → optional result/selection bar → card with padding 0, header 48h, rows 78h, padding 14/16, pagination row with a top border), the <strong>one-FILL-column</strong> sizing rule, the per-cell type/colour table, a component substitution table (Tag not Chip, bare ellipsis not Icon Button, real Pagination not <code>Table/Pagination</code>, Empty/Skeleton for the blank states), verified component keys, the <strong>11 required states</strong> including the filter / sort / search interaction states, the toolbar-pills-vs-column-menus division of labour, and five Figma-plugin gotchas found while building it (paint-fallback-renders-black on freshly created bound paints, nested-node references invalidated by <code>setProperties</code>, <code>importComponentSetByKeyAsync</code> throwing on dot-prefixed private components, <code>setRangeTextStyleIdAsync</code> over <code>setRangeFontName</code>, FILL after append). Canonical source: <code>T9HItYJ1nxXEJPiVF5xdxM</code> page <code>↪ Table</code>, section <code>Table — QMAS Composed Patterns &amp; States</code>. Final checklist expanded 17 → 19 items. Rules 0–10 unchanged.)</p>
+<p>Last synced: <strong>2026-10-28</strong> (v14.4 — Rule 10 App Shell rewritten after the sider and top bar were re-aligned in Figma: added the <strong>expanded sider</strong> (<code>13359:173</code>, key <code>be294afc…</code>), a component table with keys, the <strong>shell alignment spec</strong> (44 header row, everything centred at y 22, nav from y 56, 44-px rows, 2-px gaps, 4/1/4 dividers, top bar = frame − sider, one logo only), two composed previews to copy, React <code>collapsible</code> sider 260/64, shell icons = local v6 components in <code>qmas icon</code> (no v2.1 <code>Icon/Base</code>), and three Figma gotchas (hide the logo instance not its frame, <code>skipInvisibleInstanceChildren</code>, resize the 2448-tall sider). Description now names every lane — artifact, Claude design canvas, code, Figma. Checklist 20 → 21. Other rules unchanged.)</p>
+<p>Previous: <strong>2026-10-22</strong> (v14.3 — added <strong>MANDATORY RULE 12: every Figma frame/section/node named in a reply must be a clickable link</strong>, never a bare node id — for audits and reviews too, not only Figma generation. Final checklist 19 → 20. Rules 0–11 unchanged.)</p>
+<p>Previous: <strong>2026-08-07</strong> (v14.2 — added <strong>MANDATORY RULE 11: Data Tables</strong>. Tables were the worst-drifting QMAS surface: every designer hand-built one, so geometry, status chips, row actions and pagination all diverged. Rule 11 fixes the anatomy (wrapper 24/16 → Toolbar 40 → Filter Bar 48 → optional result/selection bar → card with padding 0, header 48h, rows 78h, padding 14/16, pagination row with a top border), the <strong>one-FILL-column</strong> sizing rule, the per-cell type/colour table, a component substitution table (Tag not Chip, bare ellipsis not Icon Button, real Pagination not <code>Table/Pagination</code>, Empty/Skeleton for the blank states), verified component keys, the <strong>11 required states</strong> including the filter / sort / search interaction states, the toolbar-pills-vs-column-menus division of labour, and five Figma-plugin gotchas found while building it (paint-fallback-renders-black on freshly created bound paints, nested-node references invalidated by <code>setProperties</code>, <code>importComponentSetByKeyAsync</code> throwing on dot-prefixed private components, <code>setRangeTextStyleIdAsync</code> over <code>setRangeFontName</code>, FILL after append). Canonical source: <code>T9HItYJ1nxXEJPiVF5xdxM</code> page <code>↪ Table</code>, section <code>Table — QMAS Composed Patterns &amp; States</code>. Final checklist expanded 17 → 19 items. Rules 0–10 unchanged.)</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.2/SKILL-v14.2-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.4/SKILL-v14.4-final.md</code></div>
 </div>
 </body>
 </html>
