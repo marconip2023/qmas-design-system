@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.4</title>
+<title>QMAS Design System — files14.5</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,13 +150,13 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.4</span>
+    <span class="tag">QMAS Design System · files14.5</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.4/</span>
-      <span><strong>Source file:</strong> SKILL-v14.4-final.md</span>
-      <span><strong>Last synced:</strong> 2026-10-28</span>
+      <span><strong>Source folder:</strong> files14.5/</span>
+      <span><strong>Source file:</strong> SKILL-v14.5-final.md</span>
+      <span><strong>Last synced:</strong> 2026-11-21</span>
     </div>
   </div>
   <article class="content">
@@ -1069,6 +1069,47 @@ Removing or adding a column then re-flows automatically. <strong>Never hand-redi
 </ul>
 <p><strong>Why:</strong> Marco has to click through to check each frame; bare ids slow him down (Marco, 2026-10-16: 「你每次講 frame 應該要有 hyper link」). The rule first lived only in the generate-ui-to-figma skills, so an audit-only session missed it (2026-10-21).</p>
 <hr />
+<h2 id="mandatory-rule-13-impact-areas-think-through-every-role-a-change-touches">MANDATORY RULE 13 — Impact areas: think through every role a change touches</h2>
+<p>A status, an action or a screen is never one page. <strong>Before you build, and again before you
+hand over, list every role that sees or acts on the thing you are changing, and what each
+of them needs to see and do next.</strong> The screens that get missed are almost always the
+<em>other side</em> of a hand-off.</p>
+<p><strong>QMAS roles.</strong> Name them from the flow before you build: for example, the requester or
+creator, the reviewer or approver (QC / IQC / QA, PM), the receiver who must act on the
+result, an external supplier, factory or lab when the flow reaches outside, and admin. One
+internal role often splits into teams that see different columns and own different actions;
+give each team its own row. The role that receives a decision usually has the most steps.</p>
+<p><strong>The steps</strong></p>
+<ol>
+<li><strong>Write the impact table first.</strong> Rows = roles (buyer teams split out). Columns = <em>sees it?</em>
+   · <em>acts on it?</em> · <em>which action</em> · <em>screen(s)</em> · <em>not affected because…</em>. Put it in the
+   reply and use it to plan the swim lanes (<code>role-swimlane-layout</code>).</li>
+<li><strong>Rule a role out explicitly, with the reason.</strong> Example: an external lab never sees a request
+   while it is still being reviewed or returned internally. No lab screen, and say why.</li>
+<li><strong>A decision with a reason appears in three places.</strong> Return, reject, request revision,
+   NC, override and temporary approval:
+   - the dialog where it is typed: a <strong>required</strong> reason field, never a hard-coded reason;
+   - the deciding role's detail page after the action: status, by whom, when, the reason, who was notified;
+   - the receiving role's detail page (where they act): the reason, what to do next, the action button.</li>
+<li><strong>Follow the receiving role for several steps, not one.</strong> The supplier side of a return:
+   reads the reason → edits (the form keeps the answers, the return reason sits on top, the
+   flagged section is marked) → resubmits with a <strong>resubmit reason</strong> → waits (read only, no
+   EDIT) → can be returned again (round 2: newest reason first, earlier rounds still listed)
+   → or rejected (closed, start a new one) → or accepted (read only, next step named).
+   Loops repeat, so draw at least one second round.</li>
+<li><strong>Mirror every state on the other side.</strong> The status label is the same for every role.
+   An action that is not allowed in that state is hidden (e.g. no next-stage button while an item
+   is returned or rejected). Each hand-off has a "Next flow" link to the other role's page.</li>
+<li><strong>Say who is notified</strong> and show it on the deciding role's page ("Notified").</li>
+</ol>
+<p><strong>Worked case (WBA · TBG Ethical, 2026-11-21; the same thinking applies in QMAS).</strong> The first build had return / reject dialogs
+with no reason field and no supplier pages at all. Fixed by: required reason fields on
+3.03t / 3.03r; ethical pages E.04 / E.06 showing the reason; supplier Application-tab pages
+1b.08 Returned → 1b.08e Edit → 1b.04r Resubmit (reason) → 1b.08b Resubmitted → 1b.08c
+Returned again (round 2) / 1b.08r Rejected / 1b.08a Accepted. Lab was ruled out (not
+accepted or quoted yet). Marco: 「思考 impact area 必要」.</p>
+<p><strong>Why:</strong> a single-role build looks finished but breaks the flow. In this case the receiving role could not see why its work came back, and the decider's dialog had nowhere to type the reason.</p>
+<hr />
 <h2 id="configprovider-app-root-setup-react">ConfigProvider — app root setup (React)</h2>
 <div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">qmasTheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -1145,7 +1186,10 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 20. Are Status = <strong>Tag</strong> (outlined + preset colour), the row action = a bare <strong><code>Outlined/ellipsis</code></strong>, and pagination = the real <strong>Pagination</strong> component — and have I designed the search / filter / sort / empty / loading / selection states this flow can actually reach?</p>
 <p><strong>Replies (Rule 12)</strong>
 21. Does every Figma frame / section / node named in my reply appear as a clickable <code>figma.com/design/…?node-id=</code> link — no bare node ids?</p>
-<p>If all 21 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
+<p><strong>Impact areas (Rule 13)</strong>
+22. Did I write the role impact table, with every role marked affected or ruled out with a reason, and teams inside one role split out?
+23. Is every decision reason (return / reject / request revision) typed in a <strong>required</strong> field and shown on both the decider's and the receiver's detail page? Is the receiver's loop (read → edit → resubmit → second round / reject / accept) drawn, with actions hidden in states where they are not allowed?</p>
+<p>If all 23 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
 <hr />
 <h2 id="figma-source-files">Figma source files</h2>
 <ul>
@@ -1158,13 +1202,14 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-10-28</strong> (v14.4 — Rule 10 App Shell rewritten after the sider and top bar were re-aligned in Figma: added the <strong>expanded sider</strong> (<code>13359:173</code>, key <code>be294afc…</code>), a component table with keys, the <strong>shell alignment spec</strong> (44 header row, everything centred at y 22, nav from y 56, 44-px rows, 2-px gaps, 4/1/4 dividers, top bar = frame − sider, one logo only), two composed previews to copy, React <code>collapsible</code> sider 260/64, shell icons = local v6 components in <code>qmas icon</code> (no v2.1 <code>Icon/Base</code>), and three Figma gotchas (hide the logo instance not its frame, <code>skipInvisibleInstanceChildren</code>, resize the 2448-tall sider). Description now names every lane — artifact, Claude design canvas, code, Figma. Checklist 20 → 21. Other rules unchanged.)</p>
+<p>Last synced: <strong>2026-11-21</strong> (v14.5 — added <strong>MANDATORY RULE 13: Impact areas</strong>: write a role impact table before building (roles × sees / acts / action / screens / not affected because). Rule roles out with a reason, and split teams inside one role. Every decision reason goes in a required dialog field and is shown on both the decider's and the receiver's page. Follow the receiver's loop for several steps, including a second round. Hide actions that are not allowed. Checklist 21 → 23. Rules 0–12 unchanged.)</p>
+<p>Previous: <strong>2026-10-28</strong> (v14.4 — Rule 10 App Shell rewritten after the sider and top bar were re-aligned in Figma: added the <strong>expanded sider</strong> (<code>13359:173</code>, key <code>be294afc…</code>), a component table with keys, the <strong>shell alignment spec</strong> (44 header row, everything centred at y 22, nav from y 56, 44-px rows, 2-px gaps, 4/1/4 dividers, top bar = frame − sider, one logo only), two composed previews to copy, React <code>collapsible</code> sider 260/64, shell icons = local v6 components in <code>qmas icon</code> (no v2.1 <code>Icon/Base</code>), and three Figma gotchas (hide the logo instance not its frame, <code>skipInvisibleInstanceChildren</code>, resize the 2448-tall sider). Description now names every lane — artifact, Claude design canvas, code, Figma. Checklist 20 → 21. Other rules unchanged.)</p>
 <p>Previous: <strong>2026-10-22</strong> (v14.3 — added <strong>MANDATORY RULE 12: every Figma frame/section/node named in a reply must be a clickable link</strong>, never a bare node id — for audits and reviews too, not only Figma generation. Final checklist 19 → 20. Rules 0–11 unchanged.)</p>
 <p>Previous: <strong>2026-08-07</strong> (v14.2 — added <strong>MANDATORY RULE 11: Data Tables</strong>. Tables were the worst-drifting QMAS surface: every designer hand-built one, so geometry, status chips, row actions and pagination all diverged. Rule 11 fixes the anatomy (wrapper 24/16 → Toolbar 40 → Filter Bar 48 → optional result/selection bar → card with padding 0, header 48h, rows 78h, padding 14/16, pagination row with a top border), the <strong>one-FILL-column</strong> sizing rule, the per-cell type/colour table, a component substitution table (Tag not Chip, bare ellipsis not Icon Button, real Pagination not <code>Table/Pagination</code>, Empty/Skeleton for the blank states), verified component keys, the <strong>11 required states</strong> including the filter / sort / search interaction states, the toolbar-pills-vs-column-menus division of labour, and five Figma-plugin gotchas found while building it (paint-fallback-renders-black on freshly created bound paints, nested-node references invalidated by <code>setProperties</code>, <code>importComponentSetByKeyAsync</code> throwing on dot-prefixed private components, <code>setRangeTextStyleIdAsync</code> over <code>setRangeFontName</code>, FILL after append). Canonical source: <code>T9HItYJ1nxXEJPiVF5xdxM</code> page <code>↪ Table</code>, section <code>Table — QMAS Composed Patterns &amp; States</code>. Final checklist expanded 17 → 19 items. Rules 0–10 unchanged.)</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.4/SKILL-v14.4-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.5/SKILL-v14.5-final.md</code></div>
 </div>
 </body>
 </html>
