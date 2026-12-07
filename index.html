@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.5</title>
+<title>QMAS Design System — files14.7</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,13 +150,13 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.5</span>
+    <span class="tag">QMAS Design System · files14.7</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.5/</span>
-      <span><strong>Source file:</strong> SKILL-v14.5-final.md</span>
-      <span><strong>Last synced:</strong> 2026-11-21</span>
+      <span><strong>Source folder:</strong> files14.7/</span>
+      <span><strong>Source file:</strong> SKILL-v14.7-final.md</span>
+      <span><strong>Last synced:</strong> 2026-12-07</span>
     </div>
   </div>
   <article class="content">
@@ -1083,7 +1083,7 @@ give each team its own row. The role that receives a decision usually has the mo
 <ol>
 <li><strong>Write the impact table first.</strong> Rows = roles (buyer teams split out). Columns = <em>sees it?</em>
    · <em>acts on it?</em> · <em>which action</em> · <em>screen(s)</em> · <em>not affected because…</em>. Put it in the
-   reply and use it to plan the swim lanes (<code>role-swimlane-layout</code>).</li>
+   reply and use it to plan the swim lanes (<em>MANDATORY RULE 14</em>).</li>
 <li><strong>Rule a role out explicitly, with the reason.</strong> Example: an external lab never sees a request
    while it is still being reviewed or returned internally. No lab screen, and say why.</li>
 <li><strong>A decision with a reason appears in three places.</strong> Return, reject, request revision,
@@ -1109,6 +1109,47 @@ with no reason field and no supplier pages at all. Fixed by: required reason fie
 Returned again (round 2) / 1b.08r Rejected / 1b.08a Accepted. Lab was ruled out (not
 accepted or quoted yet). Marco: 「思考 impact area 必要」.</p>
 <p><strong>Why:</strong> a single-role build looks finished but breaks the flow. In this case the receiving role could not see why its work came back, and the decider's dialog had nowhere to type the reason.</p>
+<hr />
+<h2 id="mandatory-rule-14-role-swim-lanes-where-every-frame-goes-figma-and-claude-canvas">MANDATORY RULE 14 — Role swim-lanes: where every frame goes (Figma AND Claude canvas)</h2>
+<p>Any flow with more than one role (buyer teams, supplier, lab, regulatory, admin) is laid out as
+<strong>role swim-lanes</strong>, in Figma <strong>and</strong> in a Claude Design canvas. Same rules in both lanes of work.</p>
+<ul>
+<li><strong>Rows = roles.</strong> One grey lane per role (body colour at 15 % opacity, read the fill back: it
+  has come out black), named <code>&lt;Role&gt; Side (&lt;team&gt;)</code>, stacked in the order the flow starts.
+  The rows come straight from the impact table above.</li>
+<li><strong>Columns = flow stages</strong>, left to right, taken from the flow map (draw the flow map first and
+  agree it). 1000 px gutters between columns for arrows.</li>
+<li><strong>One section per sub-flow</strong>, in the lane of the role that uses it, in its stage column.
+  Frames 1440 wide, caption + desc above each. Variants sit right of their source, pop-ups
+  below their page, a pop-up's result beside the pop-up, each with a <code>step arrow:</code>.</li>
+<li><strong>Hand-offs = black orthogonal arrows</strong> (<code>flow arrow: &lt;event&gt;</code>, stroke 10) through the gutters,
+  never crossing a section. Redraw after any re-layout.</li>
+<li>Start / overview + flow map above the columns; shared components below the lanes.</li>
+<li><strong>Canvas:</strong> lanes are bands of rows with a <code>title1</code> note per lane and per stage; no arrows of
+  yours, state hand-offs in the board desc or with prototype links.</li>
+</ul>
+<p>Every number, the placement rules and the checks: <code>references/role-swimlanes.md</code>.
+Figma scripts: <code>qmas-generate-ui-to-figma</code>, <code>references/swimlane-figma-scripts.md</code>.</p>
+<h2 id="mandatory-rule-15-design-hand-off-figma-link-screenshot-for-every-screen">MANDATORY RULE 15 — Design hand-off: Figma link + screenshot for every screen</h2>
+<p>Every design hand-off (Notion task, Daily Design Update, Dev Board card, Slack summary) must give
+the developer <strong>both</strong> of these for every screen or state:</p>
+<ol>
+<li><strong>A clickable Figma link</strong> to the frame — and one link to the whole Section at the top.</li>
+<li><strong>A screenshot (cap screen) of that frame, embedded in the page</strong> — not only a link.
+   Devs read the card first and often have no Figma seat open; a link alone is not a hand-off.</li>
+</ol>
+<p><strong>Minimum hand-off page (English — devs read it):</strong>
+- Goal (1–2 lines) + Section link + an overview screenshot of the whole Section.
+- <strong>Screens</strong>: one screenshot per state frame, each with its number and Figma link underneath
+  (in Notion, put phone-size frames side by side in columns; desktop frames full width).
+- Flow table: # · screen · Figma link · what happens.
+- Rules, component states (e.g. chip on / off), copy (exact strings), timings, open points.</p>
+<p><strong>How (Figma → Notion):</strong> <code>get_screenshot</code> each frame → <code>curl</code> the PNG → <code>notion-create-file-upload</code>
+→ POST the file to <code>upload_url</code> with the returned headers → insert <code>![caption](file-upload://…)</code>.
+Every image must be its own block: leave a blank line before and after it, also inside <code>&lt;column&gt;</code>.
+Re-take the screenshots after any later Figma change, so the card never shows an old state.</p>
+<p><strong>Why:</strong> Marco, 2026-12-07: 「hand off 一定要有 figma link and cap screen」 — the IQC Photo Quality
+hand-off first went out as text + links only.</p>
 <hr />
 <h2 id="configprovider-app-root-setup-react">ConfigProvider — app root setup (React)</h2>
 <div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">qmasTheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -1189,7 +1230,11 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <p><strong>Impact areas (Rule 13)</strong>
 22. Did I write the role impact table, with every role marked affected or ruled out with a reason, and teams inside one role split out?
 23. Is every decision reason (return / reject / request revision) typed in a <strong>required</strong> field and shown on both the decider's and the receiver's detail page? Is the receiver's loop (read → edit → resubmit → second round / reject / accept) drawn, with actions hidden in states where they are not allowed?</p>
-<p>If all 23 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
+<p><strong>Role swim-lanes (Rule 14)</strong>
+24. Is a multi-role flow laid out as role swim-lanes (Figma or canvas): lanes = impact-table roles, columns = flow-map stages, variants right / pop-ups below with step arrows, every hand-off with an arrow, no overlaps, lane fill 15 %?</p>
+<p><strong>Design hand-off (Rule 15)</strong>
+25. Does the hand-off page have, for every screen / state, a clickable Figma link AND an embedded screenshot — plus the Section link and an overview screenshot at the top?</p>
+<p>If all 25 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
 <hr />
 <h2 id="figma-source-files">Figma source files</h2>
 <ul>
@@ -1202,14 +1247,16 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-11-21</strong> (v14.5 — added <strong>MANDATORY RULE 13: Impact areas</strong>: write a role impact table before building (roles × sees / acts / action / screens / not affected because). Rule roles out with a reason, and split teams inside one role. Every decision reason goes in a required dialog field and is shown on both the decider's and the receiver's page. Follow the receiver's loop for several steps, including a second round. Hide actions that are not allowed. Checklist 21 → 23. Rules 0–12 unchanged.)</p>
+<p>Last synced: <strong>2026-12-07</strong> (v14.7 — added <strong>MANDATORY RULE 15: Design hand-off</strong> — every hand-off (Notion task, Daily Design Update, Dev Board card) gives a clickable Figma link AND an embedded screenshot for every screen / state, plus the Section link and an overview screenshot; English; Figma → Notion upload steps. Checklist 24 → 25. Rules 0–14 unchanged.)</p>
+<p>Previous: <strong>2026-11-24</strong> (v14.6 — added <strong>MANDATORY RULE 14: Role swim-lanes</strong> (merged from the retired <code>role-swimlane-layout</code> skill) + <code>references/role-swimlanes.md</code>: any multi-role flow, in Figma AND Claude Design canvases, is laid out as rows = roles from the impact table, columns = flow-map stages, one section per sub-flow, variants right / pop-ups below with step arrows, hand-off arrows through the gutters. Figma scripts moved to <code>qmas-generate-ui-to-figma</code>. Checklist 23 → 24. Rules 0–13 unchanged.)</p>
+<p>Previous: <strong>2026-11-21</strong> (v14.5 — added <strong>MANDATORY RULE 13: Impact areas</strong>: write a role impact table before building (roles × sees / acts / action / screens / not affected because). Rule roles out with a reason, and split teams inside one role. Every decision reason goes in a required dialog field and is shown on both the decider's and the receiver's page. Follow the receiver's loop for several steps, including a second round. Hide actions that are not allowed. Checklist 21 → 23. Rules 0–12 unchanged.)</p>
 <p>Previous: <strong>2026-10-28</strong> (v14.4 — Rule 10 App Shell rewritten after the sider and top bar were re-aligned in Figma: added the <strong>expanded sider</strong> (<code>13359:173</code>, key <code>be294afc…</code>), a component table with keys, the <strong>shell alignment spec</strong> (44 header row, everything centred at y 22, nav from y 56, 44-px rows, 2-px gaps, 4/1/4 dividers, top bar = frame − sider, one logo only), two composed previews to copy, React <code>collapsible</code> sider 260/64, shell icons = local v6 components in <code>qmas icon</code> (no v2.1 <code>Icon/Base</code>), and three Figma gotchas (hide the logo instance not its frame, <code>skipInvisibleInstanceChildren</code>, resize the 2448-tall sider). Description now names every lane — artifact, Claude design canvas, code, Figma. Checklist 20 → 21. Other rules unchanged.)</p>
 <p>Previous: <strong>2026-10-22</strong> (v14.3 — added <strong>MANDATORY RULE 12: every Figma frame/section/node named in a reply must be a clickable link</strong>, never a bare node id — for audits and reviews too, not only Figma generation. Final checklist 19 → 20. Rules 0–11 unchanged.)</p>
 <p>Previous: <strong>2026-08-07</strong> (v14.2 — added <strong>MANDATORY RULE 11: Data Tables</strong>. Tables were the worst-drifting QMAS surface: every designer hand-built one, so geometry, status chips, row actions and pagination all diverged. Rule 11 fixes the anatomy (wrapper 24/16 → Toolbar 40 → Filter Bar 48 → optional result/selection bar → card with padding 0, header 48h, rows 78h, padding 14/16, pagination row with a top border), the <strong>one-FILL-column</strong> sizing rule, the per-cell type/colour table, a component substitution table (Tag not Chip, bare ellipsis not Icon Button, real Pagination not <code>Table/Pagination</code>, Empty/Skeleton for the blank states), verified component keys, the <strong>11 required states</strong> including the filter / sort / search interaction states, the toolbar-pills-vs-column-menus division of labour, and five Figma-plugin gotchas found while building it (paint-fallback-renders-black on freshly created bound paints, nested-node references invalidated by <code>setProperties</code>, <code>importComponentSetByKeyAsync</code> throwing on dot-prefixed private components, <code>setRangeTextStyleIdAsync</code> over <code>setRangeFontName</code>, FILL after append). Canonical source: <code>T9HItYJ1nxXEJPiVF5xdxM</code> page <code>↪ Table</code>, section <code>Table — QMAS Composed Patterns &amp; States</code>. Final checklist expanded 17 → 19 items. Rules 0–10 unchanged.)</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.5/SKILL-v14.5-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.7/SKILL-v14.7-final.md</code></div>
 </div>
 </body>
 </html>
