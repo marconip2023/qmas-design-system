@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.8</title>
+<title>QMAS Design System — files14.9</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,12 +150,12 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.8</span>
+    <span class="tag">QMAS Design System · files14.9</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.8/</span>
-      <span><strong>Source file:</strong> SKILL-v14.8-final.md</span>
+      <span><strong>Source folder:</strong> files14.9/</span>
+      <span><strong>Source file:</strong> SKILL-v14.9-final.md</span>
       <span><strong>Last synced:</strong> 2026-12-08</span>
     </div>
   </div>
@@ -1203,8 +1203,19 @@ and add a second cue.</p>
 <li><strong>Charts, traffic lights, progress</strong> — add a label, value or pattern; never colour as the only cue.</li>
 <li><strong>Status Tag text is one step darker</strong> (Ant default fails AA): Success <code>#237804</code> (green-8, 5.44 : 1),
    Warning <code>#874D00</code> (gold-9, 6.53 : 1), Error <code>#CF1322</code> (5.07 : 1), Processing <code>#0048D9</code> (6.36 : 1).
-   In React this is the <code>components.Tag</code> override in ConfigProvider; in Figma use the Tag variant
-   with an icon and set the label to these colours until the library Tag is updated.</li>
+   In React this is the <code>components.Tag</code> override in ConfigProvider. <strong>In Figma, use the library
+   Tag as is</strong> — since 2026-12-08 every one of its 52 variants passes AA (lowest 4.80 : 1); never
+   re-colour a Tag label by hand.</li>
+<li><strong>Every Tag, not only status Tags, must pass AA</strong> — the library already does:
+   - <strong>Light preset Tags</strong> (outlined / filled — volcano, orange, gold, yellow, lime, green, cyan):
+     text one or two steps darker (<code>-8</code> / <code>-9</code> instead of Ant's <code>-7</code>).
+   - <strong>Solid Tags in light hues</strong> (orange, gold, yellow, lime, green, cyan, plus solid success /
+     warning): <strong>dark text</strong> (<code>colorText</code>) on the colour, never white.
+   - <strong>Solid Tags in strong hues</strong> (red, volcano, blue, magenta, plus solid error): background one
+     step darker (<code>-7</code>), white text. Solid processing = <code>colorPrimary</code> background.
+   - In React, preset colour Tags need the same darker text (CSS override per preset, e.g.
+     <code>.ant-tag-green { color: #237804 }</code>), or prefer the status Tags, which the ConfigProvider
+     override already fixes.</li>
 </ol>
 <p><strong>Primary blue is colour-blind safe:</strong> <code>#005EFF</code> stays blue for protan / deutan and passes AA with
 white text (5.19 : 1; the Ant default <code>#1677FF</code> only reaches 4.10 : 1).</p>
@@ -1300,7 +1311,7 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <p><strong>Design hand-off (Rule 15)</strong>
 25. Does the hand-off give a clickable Figma link for every screen / state (plus the Section link), and a screenshot of the main pages?</p>
 <p><strong>Status colours (Rule 16)</strong>
-26. Does every status (Tag, Badge, chart, traffic light) have an icon or text label, not colour alone — and is status Tag text the darker AA colour?</p>
+26. Does every status (Tag, Badge, chart, traffic light) have an icon or text label, not colour alone — and is every Tag used straight from the library (all AA), with no hand re-coloured label and no white text on a light solid Tag?</p>
 <p>If all 25 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
 <hr />
 <h2 id="figma-source-files">Figma source files</h2>
@@ -1314,7 +1325,8 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-12-08</strong> (v14.8 — <strong>colorPrimary is now <code>#005EFF</code></strong> (QMAS blue, same as dev; was Ant default <code>#1677FF</code>, which fails AA with white text): token reference + ConfigProvider updated, Figma library <code>map</code> / <code>alias</code> Light variables updated (publish pending). Added <strong>MANDATORY RULE 16: Status = icon + text, never colour alone</strong> with darker AA Tag text (<code>components.Tag</code> override). Checklist 25 → 26. Rules 0–15 otherwise unchanged.)</p>
+<p>Last synced: <strong>2026-12-08</strong> (v14.9 — Rule 16: the library Tag set (<code>126:1356</code>) is now AA in all 52 variants, so use it as is; new item 5 covers preset and solid Tags (darker text, dark text on light solid hues, darker bg on strong solid hues). Checklist 26 reworded.)</p>
+<p>Previous: <strong>2026-12-08</strong> (v14.8 — <strong>colorPrimary is now <code>#005EFF</code></strong> (QMAS blue, same as dev; was Ant default <code>#1677FF</code>, which fails AA with white text): token reference + ConfigProvider updated, Figma library <code>map</code> / <code>alias</code> Light variables updated (publish pending). Added <strong>MANDATORY RULE 16: Status = icon + text, never colour alone</strong> with darker AA Tag text (<code>components.Tag</code> override). Checklist 25 → 26. Rules 0–15 otherwise unchanged.)</p>
 <p>Previous: <strong>2026-12-07</strong> (v14.7 — added <strong>MANDATORY RULE 15: Design hand-off</strong> — every hand-off (Notion task, Daily Design Update, Dev Board card) gives a clickable Figma link for every screen / state plus the Section link; screenshots for the main pages only; English; Figma → Notion upload steps. Checklist 24 → 25. Rules 0–14 unchanged.)</p>
 <p>Previous: <strong>2026-11-24</strong> (v14.6 — added <strong>MANDATORY RULE 14: Role swim-lanes</strong> (merged from the retired <code>role-swimlane-layout</code> skill) + <code>references/role-swimlanes.md</code>: any multi-role flow, in Figma AND Claude Design canvases, is laid out as rows = roles from the impact table, columns = flow-map stages, one section per sub-flow, variants right / pop-ups below with step arrows, hand-off arrows through the gutters. Figma scripts moved to <code>qmas-generate-ui-to-figma</code>. Checklist 23 → 24. Rules 0–13 unchanged.)</p>
 <p>Previous: <strong>2026-11-21</strong> (v14.5 — added <strong>MANDATORY RULE 13: Impact areas</strong>: write a role impact table before building (roles × sees / acts / action / screens / not affected because). Rule roles out with a reason, and split teams inside one role. Every decision reason goes in a required dialog field and is shown on both the decider's and the receiver's page. Follow the receiver's loop for several steps, including a second round. Hide actions that are not allowed. Checklist 21 → 23. Rules 0–12 unchanged.)</p>
@@ -1324,7 +1336,7 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.8/SKILL-v14.8-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.9/SKILL-v14.9-final.md</code></div>
 </div>
 </body>
 </html>
