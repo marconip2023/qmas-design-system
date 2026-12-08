@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.9</title>
+<title>QMAS Design System — files14.10</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,12 +150,12 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.9</span>
+    <span class="tag">QMAS Design System · files14.10</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.9/</span>
-      <span><strong>Source file:</strong> SKILL-v14.9-final.md</span>
+      <span><strong>Source folder:</strong> files14.10/</span>
+      <span><strong>Source file:</strong> SKILL-v14.10-final.md</span>
       <span><strong>Last synced:</strong> 2026-12-08</span>
     </div>
   </div>
@@ -1223,6 +1223,101 @@ white text (5.19 : 1; the Ant default <code>#1677FF</code> only reaches 4.10 : 1
 <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13747-577">Colour-blind check</a> ·
 <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13745-347">Primary colour options</a>.</p>
 <hr />
+<h2 id="mandatory-rule-17-pop-up-size-3-fixed-widths-list-pop-ups-have-a-fixed-height-and-scroll-inside">MANDATORY RULE 17 — Pop-up size: 3 fixed widths, list pop-ups have a fixed height and scroll inside</h2>
+<p>Ant Design gives only one default (<code>&lt;Modal&gt;</code> width <strong>520</strong>, <code>centered</code> optional, <code>width</code> may be a
+breakpoint object since 5.23). Ant does not set sizes, so QMAS does. Other design systems use 3 or 4 named sizes:
+Atlassian small / medium / large / x-large = 400 / 600 / 800 / 968, GitLab 512 / 768 / 990, and Carbon xs–lg as a
+viewport %, with a max height per size. QMAS pop-ups are usually lists of many items, so we use
+<strong>3 widths</strong> and give <strong>list pop-ups a fixed height that scrolls inside</strong>.</p>
+<ol>
+<li><strong>Width — pick one of three. Never a custom width, and never let a pop-up auto-size to its content.</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Width</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td><strong>520</strong> (Ant default)</td>
+<td>Confirm / delete / a short message, 1–3 fields</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td><strong>800</strong></td>
+<td>Forms, two-column fields, a small table (≤ 4 columns)</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td><strong>1000</strong></td>
+<td>Select-from-list tables (Add Existing…, Select Packaging / Product / Test Data), 5+ columns</td>
+</tr>
+</tbody>
+</table>
+<p>If L is still not wide enough (more than ~7 columns, editing inside rows, or a second level),
+   it is not a pop-up any more: use a full page.
+   On narrow screens every size is capped at <code>calc(100vw - 32px)</code>.</p>
+<ol start="2">
+<li>
+<p><strong>Height — always <code>centered</code>, with a gap of at least 80 above and below:</strong> max height =
+   <code>100vh - 160</code> (<strong>740</strong> on the 1440 × 900 board).
+   - <strong>S / M with fixed content</strong> (confirm, short form): height hugs the content up to the max.
+   - <strong>List / table pop-ups: FIXED height = the max (740)</strong> in every state (loading, empty,
+     filtered, page 1, page 3), so the box never jumps when the page or filter changes.</p>
+</li>
+<li>
+<p><strong>Anatomy — only the middle scrolls:</strong>
+   - <strong>Header (fixed):</strong> title (<code>Heading/5</code>) + ✕. Optional search / filter row under it (fixed).
+   - <strong>Body (scrolls):</strong> for a table the column header row is <strong>sticky</strong> and only the rows scroll
+     (<code>&lt;Table scroll={{ y }} /&gt;</code>). For a form the whole body scrolls.
+   - <strong>Pagination (fixed):</strong> right-aligned at the bottom of the body. Use the real <code>Pagination</code>,
+     size small, with <code>showTotal</code>. The default page size is <strong>10</strong>, with <code>showSizeChanger</code> 10 / 20 / 50. At 20 or 50 rows
+     the rows scroll inside the body.
+   - <strong>Footer (fixed):</strong> on the left, the "N Selected" count (selection pop-ups). On the right, Cancel (default)</p>
+<ul>
+<li>ONE primary button (Rule 8).</li>
+<li>Selection keeps its ticks across pages (<code>rowSelection.preserveSelectedRowKeys</code>). The header
+ checkbox shows indeterminate when only some rows are ticked.</li>
+<li>The empty state uses the same fixed size, with <code>Empty</code> centred in the body and the primary
+ button disabled.</li>
+</ul>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">MODAL_WIDTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">S</span><span class="o">:</span><span class="w"> </span><span class="kt">520</span><span class="p">,</span><span class="w"> </span><span class="nx">M</span><span class="o">:</span><span class="w"> </span><span class="kt">800</span><span class="p">,</span><span class="w"> </span><span class="nx">L</span><span class="o">:</span><span class="w"> </span><span class="kt">1000</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span><span class="w">   </span><span class="c1">// Rule 17</span>
+
+<span class="p">&lt;</span><span class="nt">Modal</span>
+<span class="w">  </span><span class="na">open</span><span class="o">=</span><span class="p">{</span><span class="nx">open</span><span class="p">}</span>
+<span class="w">  </span><span class="na">centered</span>
+<span class="w">  </span><span class="na">width</span><span class="o">=</span><span class="p">{</span><span class="nx">MODAL_WIDTH</span><span class="p">.</span><span class="nx">L</span><span class="p">}</span>
+<span class="w">  </span><span class="na">title</span><span class="o">=</span><span class="s">&quot;Select Packaging&quot;</span><span class="w">                                  </span><span class="err">//</span><span class="w"> </span><span class="na">Heading</span><span class="err">/</span><span class="na">5</span>
+<span class="w">  </span><span class="na">styles</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;calc(100vh - 160px - 56px - 64px)&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">overflow</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;hidden&#39;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}}</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="na">fixed</span><span class="w"> </span><span class="na">list</span><span class="w"> </span><span class="na">height</span>
+<span class="w">  </span><span class="na">footer</span><span class="o">=</span><span class="p">{[</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="s">&quot;n&quot;</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">marginRight</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;auto&#39;</span><span class="w"> </span><span class="p">}}&gt;{</span><span class="nx">selected</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span><span class="w"> </span><span class="nx">Selected</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;,</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Button</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="s">&quot;c&quot;</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">onClose</span><span class="p">}&gt;</span><span class="nx">Cancel</span><span class="p">&lt;/</span><span class="nt">Button</span><span class="p">&gt;,</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Button</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="s">&quot;ok&quot;</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s">&quot;primary&quot;</span><span class="w"> </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">selected</span><span class="p">.</span><span class="nx">length</span><span class="p">}&gt;</span><span class="nx">Confirm</span><span class="p">&lt;/</span><span class="nt">Button</span><span class="p">&gt;,</span>
+<span class="w">  </span><span class="p">]}</span>
+<span class="p">&gt;</span>
+<span class="w">  </span><span class="p">&lt;</span><span class="nt">Table</span>
+<span class="w">    </span><span class="na">rowSelection</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">selectedRowKeys</span><span class="o">:</span><span class="w"> </span><span class="kt">selected</span><span class="p">,</span><span class="w"> </span><span class="nx">onChange</span><span class="o">:</span><span class="w"> </span><span class="kt">setSelected</span><span class="p">,</span><span class="w"> </span><span class="nx">preserveSelectedRowKeys</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}}</span>
+<span class="w">    </span><span class="na">scroll</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;calc(100vh - 160px - 56px - 64px - 48px - 56px)&#39;</span><span class="w"> </span><span class="p">}}</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="na">sticky</span><span class="w"> </span><span class="na">header</span><span class="err">,</span><span class="w"> </span><span class="na">rows</span><span class="w"> </span><span class="na">scroll</span>
+<span class="w">    </span><span class="na">pagination</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">pageSize</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span><span class="w"> </span><span class="nx">showSizeChanger</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w"> </span><span class="nx">pageSizeOptions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">10</span><span class="p">,</span><span class="w"> </span><span class="mf">20</span><span class="p">,</span><span class="w"> </span><span class="mf">50</span><span class="p">],</span><span class="w"> </span><span class="nx">size</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;small&#39;</span><span class="p">,</span>
+<span class="w">                  </span><span class="nx">showTotal</span><span class="o">:</span><span class="w"> </span><span class="kt">t</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`Total </span><span class="si">${</span><span class="nx">t</span><span class="si">}</span><span class="sb"> items`</span><span class="w"> </span><span class="p">}}</span>
+<span class="w">  </span><span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">Modal</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p><strong>In Figma:</strong> the pop-up is a vertical auto-layout frame of width 520 / 800 / 1000. Header, Pagination
+and Footer are HUG. The body is FILL height with <code>clipsContent = true</code> and <code>overflowDirection = 'VERTICAL'</code>. A
+list pop-up's frame is FIXED at 740 high, centred on the 1440 × 900 scrim board. Draw enough rows
+that they run past the body, so the scroll can be seen.</p>
+<p><strong>Why:</strong> Marco, 2026-12-08, about the DoC "Select Packaging" pop-up: "我地太多data 一定係scroll fix
+height … fix width 就有保留 要 auto width middle and small 3 type".
+Example: <a href="https://www.figma.com/design/qhqR9NY4LyrQNAser00mPY/PM--GCC---DoC--Latest?node-id=14981-2566">02 Select Packaging</a>.</p>
+<hr />
 <h2 id="configprovider-app-root-setup-react">ConfigProvider — app root setup (React)</h2>
 <div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">qmasTheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -1312,7 +1407,9 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 25. Does the hand-off give a clickable Figma link for every screen / state (plus the Section link), and a screenshot of the main pages?</p>
 <p><strong>Status colours (Rule 16)</strong>
 26. Does every status (Tag, Badge, chart, traffic light) have an icon or text label, not colour alone — and is every Tag used straight from the library (all AA), with no hand re-coloured label and no white text on a light solid Tag?</p>
-<p>If all 25 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
+<p><strong>Pop-up size (Rule 17)</strong>
+27. Is every pop-up S 520 / M 800 / L 1000 (no custom width), centred, at most <code>100vh - 160</code> high — and does a list pop-up keep a FIXED height with a sticky table header, rows scrolling, pagination + footer pinned, and ticks kept across pages?</p>
+<p>If all 27 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
 <hr />
 <h2 id="figma-source-files">Figma source files</h2>
 <ul>
@@ -1325,7 +1422,8 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-12-08</strong> (v14.9 — Rule 16: the library Tag set (<code>126:1356</code>) is now AA in all 52 variants, so use it as is; new item 5 covers preset and solid Tags (darker text, dark text on light solid hues, darker bg on strong solid hues). Checklist 26 reworded.)</p>
+<p>Last synced: <strong>2026-12-08</strong> (v14.10 — added <strong>MANDATORY RULE 17: Pop-up size</strong>. There are 3 fixed widths: S 520 (Ant default) / M 800 / L 1000. Every pop-up is centred with a max height of <code>100vh - 160</code> (740 on the 900 board). List / table pop-ups keep a FIXED height in every state. Inside them the header, pagination and footer stay pinned, the table header is sticky, the rows scroll, the page size is 10 with a 10/20/50 changer, and ticks are kept across pages. Wider than L means a full page. Checklist 26 → 27.)</p>
+<p>Previous: <strong>2026-12-08</strong> (v14.9 — Rule 16: the library Tag set (<code>126:1356</code>) is now AA in all 52 variants, so use it as is; new item 5 covers preset and solid Tags (darker text, dark text on light solid hues, darker bg on strong solid hues). Checklist 26 reworded.)</p>
 <p>Previous: <strong>2026-12-08</strong> (v14.8 — <strong>colorPrimary is now <code>#005EFF</code></strong> (QMAS blue, same as dev; was Ant default <code>#1677FF</code>, which fails AA with white text): token reference + ConfigProvider updated, Figma library <code>map</code> / <code>alias</code> Light variables updated (publish pending). Added <strong>MANDATORY RULE 16: Status = icon + text, never colour alone</strong> with darker AA Tag text (<code>components.Tag</code> override). Checklist 25 → 26. Rules 0–15 otherwise unchanged.)</p>
 <p>Previous: <strong>2026-12-07</strong> (v14.7 — added <strong>MANDATORY RULE 15: Design hand-off</strong> — every hand-off (Notion task, Daily Design Update, Dev Board card) gives a clickable Figma link for every screen / state plus the Section link; screenshots for the main pages only; English; Figma → Notion upload steps. Checklist 24 → 25. Rules 0–14 unchanged.)</p>
 <p>Previous: <strong>2026-11-24</strong> (v14.6 — added <strong>MANDATORY RULE 14: Role swim-lanes</strong> (merged from the retired <code>role-swimlane-layout</code> skill) + <code>references/role-swimlanes.md</code>: any multi-role flow, in Figma AND Claude Design canvases, is laid out as rows = roles from the impact table, columns = flow-map stages, one section per sub-flow, variants right / pop-ups below with step arrows, hand-off arrows through the gutters. Figma scripts moved to <code>qmas-generate-ui-to-figma</code>. Checklist 23 → 24. Rules 0–13 unchanged.)</p>
@@ -1336,7 +1434,7 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.9/SKILL-v14.9-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.10/SKILL-v14.10-final.md</code></div>
 </div>
 </body>
 </html>
