@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.11</title>
+<title>QMAS Design System — files14.12</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,12 +150,12 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.11</span>
+    <span class="tag">QMAS Design System · files14.12</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.11/</span>
-      <span><strong>Source file:</strong> SKILL-v14.11-final.md</span>
+      <span><strong>Source folder:</strong> files14.12/</span>
+      <span><strong>Source file:</strong> SKILL-v14.12-final.md</span>
       <span><strong>Last synced:</strong> 2026-12-10</span>
     </div>
   </div>
@@ -402,6 +402,9 @@ The QMAS file already has fully-built, token-bound components. Always use them.<
 </code></pre></div>
 
 <p>Font family is <strong>Roboto</strong> — it comes from the style binding. Never assign <code>fontFamily</code> manually.</p>
+<blockquote>
+<p><strong>MANDATORY RULE 18 overrides the weights above (2026-12-10):</strong> use <strong>500 Medium</strong> wherever this table says 600 (and the Figma library's Bold 700 Strong / Heading styles), and <strong>13 / 20 Regular</strong> for controls (buttons, tabs, inputs, search).</p>
+</blockquote>
 <h3 id="icon-sizing">Icon sizing</h3>
 <p>Icon <code>fontSize</code> must match adjacent text style size:</p>
 <div class="codehilite"><pre><span></span><code><span class="c1">// Adjacent = Base (14px) → icon 14px</span>
@@ -411,6 +414,9 @@ The QMAS file already has fully-built, token-bound components. Always use them.<
 <span class="p">&lt;</span><span class="nt">HomeOutlined</span><span class="w"> </span><span class="na">style</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">fontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">16</span><span class="w"> </span><span class="p">}}</span><span class="w"> </span><span class="p">/&gt;</span><span class="w">    </span><span class="p">{</span><span class="cm">/* Large size */</span><span class="p">}</span>
 </code></pre></div>
 
+<p>Icons are <strong>Ant Design Outlined</strong> (thin line), and they <strong>follow the text size</strong> — never a fixed
+20 / 24 px icon next to 12–14 px text (dev's filter bar did this: funnel 20, chevron 24 beside 14 px
+labels). See <em>MANDATORY RULE 18</em> for the control sizes.</p>
 <hr />
 <h2 id="mandatory-rule-3-qmas-color-variables-bind-never-hardcode">MANDATORY RULE 3 — QMAS Color Variables (bind, never hardcode)</h2>
 <h3 id="in-figma-plugin-code-always-bind-by-variable">In Figma plugin code — always bind by variable</h3>
@@ -604,6 +610,7 @@ Layer 1: #F5F5F5                       → Page canvas (colorBgLayout)
 <li><strong>Table column headers</strong> ("Job ID", "Created Date", "Approver")</li>
 <li><strong>Left-side navigation items</strong> ("Production Orders", "QC Reports")</li>
 </ul>
+<p><strong>Every word is capitalised — short words too</strong> (for, in, of, to, and, by, on, with): "Create Job For Supplier", "Submit For Review", "Lite Version In PDF + Word Copy". Never "Create Job for supplier" or "Create job". Wrong case on a button is a bug — log it on the task card.</p>
 <h3 id="where-to-keep-the-original-case-no-conversion">Where to keep the original case (NO conversion)</h3>
 <ul>
 <li><strong>Descriptions / helper text</strong> — sentence case, as written ("Click to upload a CSV file.")</li>
@@ -891,7 +898,7 @@ extra padded "Content" frame; that was the Packaging Check bug.</p>
 radius 4 / 6 / 8, and four modules had 2–3 primary buttons in this row. One row, one size from now on.
 Reference on dev: <strong>Document Management</strong>. Spec frame: <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13758-15425">Tab bar row — module homepage</a>.</p>
 <div class="codehilite"><pre><span></span><code>Tab bar row   HORIZONTAL · h 38 · SPACE_BETWEEN · counter-axis CENTER · 1px bottom colorBorderSecondary
-├── Tabs           antd Tabs size=&quot;small&quot; → bar 38 · label 14 Regular · count = Badge
+├── Tabs           antd Tabs size=&quot;small&quot; → bar 38 · label 13 Regular (active 13 Medium) · count = Badge
 └── Actions        tabBarExtraContent · HORIZONTAL · gap 8 · Button size=&quot;middle&quot; → 32 · radius 6
                    [secondary …] [secondary …] [ONE primary, last]
 </code></pre></div>
@@ -904,10 +911,12 @@ Reference on dev: <strong>Document Management</strong>. Spec frame: <a href="htt
    default (outlined) button, icon optional.</li>
 <li><strong>Order:</strong> secondary first, primary last. More than 3 actions → the extras go in a
    "More ▾" dropdown (default button).</li>
-<li><strong>Labels:</strong> Title Case, verb + object — "Create Job", "Export Data", "Create Job for Supplier".
-   Never "Add" alone; never "Retry" as a page action.</li>
+<li><strong>Labels:</strong> Title Case (every word, short words too), verb + object — "Create Job", "Export Data", "Create Job For Supplier".
+   Never "Add" alone. The main action stays visible with its real label even while its data loads or fails — never swap it for "Retry" (seen on Product Testing, where Create Job showed "Retry" after an API 500).</li>
 <li><strong>No tabs on the page</strong> (Product, eFiling): same row height and the same 32 buttons, with the
    title, search or filter on the left.</li>
+<li><strong>Text in this row follows MANDATORY RULE 18:</strong> tabs and buttons 13 Regular (active tab 13 Medium),
+   the page search bar 32 high like the buttons.</li>
 </ol>
 <h3 id="column-sizing-the-one-rule-that-prevents-re-layout-work">Column sizing — the one rule that prevents re-layout work</h3>
 <p>Every column is a <strong>FIXED px width except exactly one identity column, which is FILL.</strong>
@@ -1352,6 +1361,127 @@ that they run past the body, so the scroll can be seen.</p>
 height … fix width 就有保留 要 auto width middle and small 3 type".
 Designer reference: <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13754-827">Pop-up Size — QMAS Rule 17</a> on the <code>↪ Modal</code> page (L list pop-up board, widths board, and the slot component <code>Example / Select List Body</code>). Product example: <a href="https://www.figma.com/design/qhqR9NY4LyrQNAser00mPY/PM--GCC---DoC--Latest?node-id=14981-2566">02 Select Packaging</a>.</p>
 <hr />
+<h2 id="mandatory-rule-18-type-weight-control-text-regular-by-default-medium-only-for-a-few-anchors-decided-2026-12-10">MANDATORY RULE 18 — Type weight + control text: Regular by default, Medium only for a few anchors (decided 2026-12-10)</h2>
+<p>Measured on dev after the antd v5 switch: almost every control used 14 Medium (500) — buttons, tabs,
+the Search button and every filter / sort label — while the table text under it is 12 Regular. On one
+Document Review page 23 text runs were 14/500, so the page read heavy ("too much semi-bold"), and the
+filter bar (14/500 with fixed 20 / 24 px icons) out-shouted the table. The search bar was 40 high
+(radius 4, 12 px placeholder) beside 32 px buttons.
+Board: <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13768-12458">Text size &amp; weight proposal — A dev today vs B decided</a>
+(A <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13768-12191">dev today</a> · B <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13768-12321">decided</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Size / line-height</th>
+<th>Weight</th>
+<th>Colour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page title</td>
+<td>20 / 28</td>
+<td><strong>500 Medium</strong></td>
+<td>colorText</td>
+</tr>
+<tr>
+<td>Card / section title</td>
+<td>16 / 24</td>
+<td><strong>500 Medium</strong></td>
+<td>colorText</td>
+</tr>
+<tr>
+<td>KPI value</td>
+<td>24 / 32</td>
+<td><strong>500 Medium</strong></td>
+<td>colorText</td>
+</tr>
+<tr>
+<td>Button label (primary and default)</td>
+<td><strong>13 / 20</strong></td>
+<td>400 Regular</td>
+<td>per button type</td>
+</tr>
+<tr>
+<td>Tab label</td>
+<td><strong>13 / 20</strong></td>
+<td>400 — <strong>active tab 500</strong></td>
+<td>colorText · active colorPrimary</td>
+</tr>
+<tr>
+<td>Input / Select / DatePicker / Search value + placeholder</td>
+<td><strong>13 / 20</strong></td>
+<td>400</td>
+<td>value colorText · placeholder colorTextTertiary</td>
+</tr>
+<tr>
+<td>Search enter button ("Search")</td>
+<td>13 / 20</td>
+<td>400</td>
+<td>primary button</td>
+</tr>
+<tr>
+<td><strong>Filter / sort bar labels</strong> (Job Type ▾, Sort by Date ▾)</td>
+<td><strong>12 / 20</strong></td>
+<td>400</td>
+<td><strong>colorTextSecondary</strong> · chosen value colorText</td>
+</tr>
+<tr>
+<td>Filter bar "Reset"</td>
+<td>12 / 20</td>
+<td>400</td>
+<td>colorPrimary (link)</td>
+</tr>
+<tr>
+<td>Table header / cells</td>
+<td>12 / 20</td>
+<td>400</td>
+<td>header colorTextSecondary · cells colorText</td>
+</tr>
+<tr>
+<td>Helper / caption</td>
+<td>12 / 20</td>
+<td>400</td>
+<td>colorTextTertiary</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>Two weights only: 400 and 500.</strong> No 600, no 700 anywhere in QMAS product UI. 500 is reserved for
+   the page title, card / section titles, the active tab and KPI values. Everything you can click
+   (buttons, tabs, filters, links) is <strong>Regular</strong>. Emphasis inside body text = colour (colorText vs
+   colorTextSecondary), not weight.</li>
+<li><strong>Controls are 13 px.</strong> Buttons, tabs, inputs, selects, date pickers and the search bar share one
+   13 / 20 text size and one 32 height (<code>size="middle"</code>).</li>
+<li><strong>The page search bar is <code>Input.Search</code> size="middle" (32), radius 6</strong> — never <code>size="large"</code> (40),
+   never radius 4. Placeholder lists what is searchable in Title Case nouns.</li>
+<li><strong>The filter / sort bar is quieter than the table:</strong> 12 Regular, colorTextSecondary.</li>
+<li><strong>Icons follow the text:</strong> Ant Design <strong>Outlined</strong> icons; size = adjacent text size
+   (filter / sort bar 12 px; buttons / tabs 13–14 px; page title 20 px); colour colorTextTertiary in the
+   filter bar, the label colour inside buttons. Never a fixed 20 / 24 px icon beside 12–14 px text,
+   never a filled icon in the filter bar.</li>
+<li><strong>Figma:</strong> the library text styles <code>*/Strong</code> and <code>Heading/*</code> are currently <strong>Roboto Bold 700</strong> — do
+   not use them for these roles until the library is updated; override to Roboto <strong>Medium</strong> (500) and the
+   sizes above. Controls: override the component's label to 13 Regular.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1">// antd v5 / v6 theme — component-level tokens (body text stays 14 until a later decision)</span>
+<span class="nx">components</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">Button</span><span class="o">:</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="nx">contentFontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="p">,</span><span class="w"> </span><span class="nx">fontWeight</span><span class="o">:</span><span class="w"> </span><span class="kt">400</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">Tabs</span><span class="o">:</span><span class="w">       </span><span class="p">{</span><span class="w"> </span><span class="nx">titleFontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span><span class="w">          </span><span class="c1">// active tab weight 500 via CSS below</span>
+<span class="w">  </span><span class="nx">Input</span><span class="o">:</span><span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">inputFontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">Select</span><span class="o">:</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="nx">fontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">DatePicker</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span>
+<span class="p">},</span>
+<span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fontWeightStrong</span><span class="o">:</span><span class="w"> </span><span class="kt">500</span><span class="w"> </span><span class="p">},</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="p">.</span><span class="nc">ant-tabs-tab-active</span><span class="w"> </span><span class="p">.</span><span class="nc">ant-tabs-tab-btn</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">filter-bar</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">filter-bar</span><span class="w"> </span><span class="p">.</span><span class="nc">ant-btn</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-text-secondary</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">filter-bar</span><span class="w"> </span><span class="p">.</span><span class="nc">anticon</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--color-text-tertiary</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<hr />
 <h2 id="configprovider-app-root-setup-react">ConfigProvider — app root setup (React)</h2>
 <div class="codehilite"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">qmasTheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
@@ -1381,11 +1511,15 @@ Designer reference: <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM
 <span class="w">    </span><span class="nx">controlHeight</span><span class="o">:</span><span class="w"> </span><span class="kt">32</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">controlHeightLG</span><span class="o">:</span><span class="w"> </span><span class="kt">40</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">controlHeightSM</span><span class="o">:</span><span class="w"> </span><span class="kt">24</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">fontWeightStrong</span><span class="o">:</span><span class="w"> </span><span class="kt">500</span><span class="p">,</span><span class="w">     </span><span class="c1">// Rule 18: no 600 / 700</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">components</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">Card</span><span class="o">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nx">borderRadiusLG</span><span class="o">:</span><span class="w"> </span><span class="kt">8</span><span class="p">,</span><span class="w"> </span><span class="nx">paddingLG</span><span class="o">:</span><span class="w"> </span><span class="kt">24</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nx">Button</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">borderRadius</span><span class="o">:</span><span class="w"> </span><span class="kt">6</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nx">Input</span><span class="o">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">borderRadius</span><span class="o">:</span><span class="w"> </span><span class="kt">6</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">Button</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">borderRadius</span><span class="o">:</span><span class="w"> </span><span class="kt">6</span><span class="p">,</span><span class="w"> </span><span class="nx">contentFontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="p">,</span><span class="w"> </span><span class="nx">fontWeight</span><span class="o">:</span><span class="w"> </span><span class="kt">400</span><span class="w"> </span><span class="p">},</span><span class="w">   </span><span class="c1">// Rule 18</span>
+<span class="w">    </span><span class="nx">Input</span><span class="o">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">borderRadius</span><span class="o">:</span><span class="w"> </span><span class="kt">6</span><span class="p">,</span><span class="w"> </span><span class="nx">inputFontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span><span class="w">                       </span><span class="c1">// Rule 18</span>
+<span class="w">    </span><span class="nx">Tabs</span><span class="o">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nx">titleFontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span><span class="w">                                        </span><span class="c1">// Rule 18</span>
+<span class="w">    </span><span class="nx">Select</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">DatePicker</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fontSize</span><span class="o">:</span><span class="w"> </span><span class="kt">13</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nx">Modal</span><span class="o">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">borderRadiusLG</span><span class="o">:</span><span class="w"> </span><span class="kt">8</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="c1">// Rule 16: status Tag text one step darker so it passes AA</span>
 <span class="w">    </span><span class="nx">Tag</span><span class="o">:</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">colorSuccess</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#237804&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">colorWarning</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#874D00&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">colorError</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#CF1322&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">colorInfo</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#0048D9&#39;</span><span class="w"> </span><span class="p">},</span>
@@ -1446,7 +1580,9 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <ol start="28">
 <li>Does every tab bar row (tabs + actions above a table) use Tabs size="small" (38) with size="middle" (32) buttons, radius 6, gap 8, and at most ONE primary placed last?</li>
 </ol>
-<p>If all 28 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
+<p><strong>Type weight + control text (Rule 18)</strong>
+29. Is every button, tab, input, select and search bar 13 Regular at 32 high; the filter / sort bar 12 Regular grey with 12 px Outlined icons; and is Medium (500) used ONLY for the page title, card / section titles, the active tab and KPI values — no 600 / 700 anywhere?</p>
+<p>If all 29 are ✅, ship it. Otherwise, rewrite the offending lines and re-check.</p>
 <hr />
 <h2 id="figma-source-files">Figma source files</h2>
 <ul>
@@ -1459,7 +1595,8 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-12-10</strong> (v14.11 — Rule 11: new <strong>Tab bar row</strong> sub-section (Tabs size=small 38 + buttons middle 32, radius 6, gap 8, one primary last, ≤3 actions, verb + object labels); measured on 10 dev module homepages; spec frame 13758:15425. Checklist 27 → 28.)</p>
+<p>Last synced: <strong>2026-12-10</strong> (v14.12 — added <strong>MANDATORY RULE 18: Type weight + control text</strong>: two weights only (400 / 500; 500 only for page title, card / section titles, active tab, KPI); buttons, tabs, inputs and the search bar 13 Regular at 32; page search = Input.Search middle 32, radius 6; filter / sort bar 12 Regular colorTextSecondary; icons are Outlined and follow the text size (no fixed 20 / 24). ConfigProvider: <code>fontWeightStrong: 500</code> + component font tokens. Board 13768:12458. Checklist 28 → 29.)</p>
+<p>Previous: <strong>2026-12-10</strong> (v14.11 — Rule 11: new <strong>Tab bar row</strong> sub-section (Tabs size=small 38 + buttons middle 32, radius 6, gap 8, one primary last, ≤3 actions, verb + object labels); measured on 10 dev module homepages; spec frame 13758:15425. Checklist 27 → 28. Rule 9: short words are capitalised too ("Create Job For Supplier").)</p>
 <p>Previous: <strong>2026-12-08</strong> (v14.10 — added <strong>MANDATORY RULE 17: Pop-up size</strong> + library <code>.Modal Base</code> slot now hugs its content (min 107). There are 3 fixed widths: S 520 (Ant default) / M 728 / L 1024 (= library Modal Size default / medium / large; Confirm dialog 416). Every pop-up is centred with a max height of <code>100vh - 160</code> (740 on the 900 board). List / table pop-ups keep a FIXED height in every state. Inside them the header, pagination and footer stay pinned, the table header is sticky, the rows scroll, the page size is 10 with a 10/20/50 changer, and ticks are kept across pages. Wider than L means a full page. Checklist 26 → 27.)</p>
 <p>Previous: <strong>2026-12-08</strong> (v14.9 — Rule 16: the library Tag set (<code>126:1356</code>) is now AA in all 52 variants, so use it as is; new item 5 covers preset and solid Tags (darker text, dark text on light solid hues, darker bg on strong solid hues). Checklist 26 reworded.)</p>
 <p>Previous: <strong>2026-12-08</strong> (v14.8 — <strong>colorPrimary is now <code>#005EFF</code></strong> (QMAS blue, same as dev; was Ant default <code>#1677FF</code>, which fails AA with white text): token reference + ConfigProvider updated, Figma library <code>map</code> / <code>alias</code> Light variables updated (publish pending). Added <strong>MANDATORY RULE 16: Status = icon + text, never colour alone</strong> with darker AA Tag text (<code>components.Tag</code> override). Checklist 25 → 26. Rules 0–15 otherwise unchanged.)</p>
@@ -1472,7 +1609,7 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.11/SKILL-v14.11-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.12/SKILL-v14.12-final.md</code></div>
 </div>
 </body>
 </html>
