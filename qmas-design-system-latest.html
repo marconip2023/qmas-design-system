@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.14</title>
+<title>QMAS Design System — files14.15</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,12 +150,12 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.14</span>
+    <span class="tag">QMAS Design System · files14.15</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.14/</span>
-      <span><strong>Source file:</strong> SKILL-v14.14-final.md</span>
+      <span><strong>Source folder:</strong> files14.15/</span>
+      <span><strong>Source file:</strong> SKILL-v14.15-final.md</span>
       <span><strong>Last synced:</strong> 2026-12-17</span>
     </div>
   </div>
@@ -731,7 +731,7 @@ Layer 1: #F5F5F5                       → Page canvas (colorBgLayout)
 </tbody>
 </table>
 <ul>
-<li><strong>Top bar as shipped on dev (Dec 2026) — use <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13792-9546">Top bar latest · dev 2026-12</a></strong> (component set <code>13792:9546</code>, key <code>50402968e325a9cea30e3b4f1b44a15366a4ff5c</code>, variant <code>Plan = Free / Standard / Professional</code>). 1376 × 44, white, 24 side padding, SPACE_BETWEEN, everything centred at y 22. Left: QMAS logo 60 × 24 (boolean <code>Logo</code>). Right, gap 24: <strong>Analytics</strong> (<code>Outlined/bar-chart</code>) · <strong>Help Center</strong> (<code>Outlined/question-circle</code>) · <strong>Back to Admin</strong> (<code>Outlined/robot</code>, admin only, boolean <code>Back To Admin</code>) — all 20 px <code>colorTextTertiary</code>; <strong>Invite &amp; Earn</strong> (<code>Outlined/gift</code> 20 px <code>colorPrimary</code>, tooltip "Invite &amp; Earn — get bonus tokens for every business contact you refer"); <strong>token balance pill</strong> = <code>Filled/dollar-circle</code> 16 <code>colorWarning</code> + balance (text prop <code>Balance</code>) + plan <strong>Tag</strong> outlined (Free = blue, Standard = cyan, Professional = purple), tooltip "N tokens available · <Plan>. View Account Summary", click → Account Summary; then company name 14 + email 12 <code>colorTextTertiary</code> + 32 Avatar (menu). <strong>Dev has no chat, notification or settings icon.</strong> A notification bell is a proposal only (boolean <code>Notification</code>, off). The old <code>Top bar latest</code> (chat / bell / settings / help) no longer matches dev, and the Freemium token pill was a loose overlay frame: never float the pill on top of the old bar.</li>
+<li><strong>Top bar as shipped on dev (Dec 2026) — use <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13792-9546">Top bar latest · dev 2026-12</a></strong> (component set <code>13792:9546</code>, key <code>50402968e325a9cea30e3b4f1b44a15366a4ff5c</code>, variant <code>Plan = Free / Standard / Professional</code>). 1376 × 44, white, 24 side padding, SPACE_BETWEEN, everything centred at y 22. Left: QMAS logo 60 × 24 (boolean <code>Logo</code>). Right, gap 24: <strong>Analytics</strong> (<code>Outlined/bar-chart</code>) · <strong>Help Center</strong> (<code>Outlined/question-circle</code>) · <strong>Back to Admin</strong> (<code>Outlined/robot</code>, admin only, boolean <code>Back To Admin</code>) — all 20 px <code>colorTextTertiary</code>; <strong>Invite &amp; Earn</strong> (<code>Outlined/gift</code> 20 px <code>colorPrimary</code>, tooltip "Invite &amp; Earn — get bonus tokens for every business contact you refer"); <strong>token balance pill</strong> = <code>Filled/dollar-circle</code> 16 <code>colorWarning</code> + balance (text prop <code>Balance</code>) + plan <strong>Tag</strong> outlined (Free = blue, Standard = cyan, Professional = purple), tooltip "N tokens available · <Plan>. View Account Summary", click → Account Summary; then company name 14 + email 12 <code>colorTextTertiary</code> + 32 Avatar (menu). <strong>Notification bell (decided 2026-12-17, not on dev yet):</strong> <code>Outlined/bell</code> 20 px <code>colorTextTertiary</code>, after Back to Admin, ON by default (boolean <code>Notification</code>); unread = count <strong>Badge</strong> top-right of the bell (boolean <code>Unread</code>, edit the Badge text). Click opens the notification <strong>Popover</strong> under the bell: 400 wide, radius 8, <code>boxShadowSecondary</code>, header "Notifications" + "Mark All As Read" link, unread items tinted <code>colorPrimaryBg</code> with a dot, read items plain, footer "View All Notifications". Requests that need the user's action (e.g. a supplier's IQC access request) arrive here. <strong>No chat or settings icon</strong> (dev removed them). The old <code>Top bar latest</code> (chat / bell / settings / help) no longer matches dev, and the Freemium token pill was a loose overlay frame: never float the pill on top of the old bar.</li>
 <li>
 <p><strong>Left Nav</strong> — navy-400 background. Hamburger in the header row, three groups separated by 1-px dividers. Active item full opacity with a 4-px left bar; idle items 32 % opacity. Expanded nav shows the QMAS logo next to the hamburger and Title Case labels.</p>
 </li>
@@ -1648,7 +1648,8 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-12-17</strong> (v14.14 — Rule 10: new top bar <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13792-9546">Top bar latest · dev 2026-12</a> matching dev (Analytics, Help Center, Back to Admin, Invite &amp; Earn, token pill with plan Tag, user); dev has no chat / bell / settings. Rule 11: empty values are a slash <code>/</code>, not an em dash, in tables and detail fields.)</p>
+<p>Last synced: <strong>2026-12-17</strong> (v14.15 — Rule 10: the top bar gets a notification bell (ON by default, count Badge when unread, opens a 400-wide notification Popover) — decided by Marco, not on dev yet.)</p>
+<p>Previous: <strong>2026-12-17</strong> (v14.14 — Rule 10: new top bar <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13792-9546">Top bar latest · dev 2026-12</a> matching dev (Analytics, Help Center, Back to Admin, Invite &amp; Earn, token pill with plan Tag, user); dev has no chat / bell / settings. Rule 11: empty values are a slash <code>/</code>, not an em dash, in tables and detail fields.)</p>
 <p>Previous: <strong>2026-12-15</strong> (v14.13 — added <strong>MANDATORY RULE 19: Long forms</strong> — step side bar (title + context + vertical Steps, no description) on the left, the step card scrolls inside, the footer (Back · Save · ONE primary, Submit on the last step) is sticky at the bottom; Figma build notes + Full Content copy; reference IQC Create New Job v6. Checklist 29 → 30.)</p>
 <p>Previous: <strong>2026-12-10</strong> (v14.12 — added <strong>MANDATORY RULE 18: Type weight + control text</strong>: two weights only (400 / 500; 500 only for page title, card / section titles, active tab, KPI); buttons, tabs, inputs and the search bar 13 Regular at 32; page search = Input.Search middle 32, radius 6; filter / sort bar 12 Regular colorTextSecondary; icons are Outlined and follow the text size (no fixed 20 / 24). ConfigProvider: <code>fontWeightStrong: 500</code> + component font tokens. Board 13768:12458. Checklist 28 → 29.)</p>
 <p>Previous: <strong>2026-12-10</strong> (v14.11 — Rule 11: new <strong>Tab bar row</strong> sub-section (Tabs size=small 38 + buttons middle 32, radius 6, gap 8, one primary last, ≤3 actions, verb + object labels); measured on 10 dev module homepages; spec frame 13758:15425. Checklist 27 → 28. Rule 9: short words are capitalised too ("Create Job For Supplier").)</p>
@@ -1664,7 +1665,7 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.14/SKILL-v14.14-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.15/SKILL-v14.15-final.md</code></div>
 </div>
 </body>
 </html>
