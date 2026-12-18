@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QMAS Design System — files14.17</title>
+<title>QMAS Design System — files14.18</title>
 <style>
 :root {
   --bg: #F5F5F5; --surface: #FFFFFF; --border: #F0F0F0; --border-strong: #D9D9D9;
@@ -150,13 +150,13 @@ span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 
 <body>
 <div class="page-shell">
   <div class="hero">
-    <span class="tag">QMAS Design System · files14.17</span>
+    <span class="tag">QMAS Design System · files14.18</span>
     <h1>QMAS Design System — Mandatory Instructions</h1>
     <p class="lead">>-</p>
     <div class="meta">
-      <span><strong>Source folder:</strong> files14.17/</span>
-      <span><strong>Source file:</strong> SKILL-v14.17-final.md</span>
-      <span><strong>Last synced:</strong> 2026-12-17</span>
+      <span><strong>Source folder:</strong> files14.18/</span>
+      <span><strong>Source file:</strong> SKILL-v14.18-final.md</span>
+      <span><strong>Last synced:</strong> 2026-12-18</span>
     </div>
   </div>
   <article class="content">
@@ -883,8 +883,34 @@ Body/Body 3 - Regular  → Roboto Regular, 12px, lineHeight 16, letterSpacing 0.
 <p>Tables drifted the most of any QMAS surface: every designer rebuilt one by hand, so column
 geometry, row heights, status chips, row actions and pagination all diverged. This rule ends that.</p>
 <p><strong>Canonical source of truth:</strong> file <code>T9HItYJ1nxXEJPiVF5xdxM</code>, page <code>↪ Table</code>, section
-<strong><code>Table — QMAS Composed Patterns &amp; States</code></strong> — 11 built state frames plus a spec card.
-Copy a frame from there. <strong>Never hand-build a table.</strong></p>
+<strong><code>Table — QMAS Composed Patterns &amp; States</code></strong> — 11 built state frames plus a spec card.</p>
+<h3 id="published-table-component-use-it-in-every-other-file-decided-2026-12-18">Published table component — use it in every other file (decided 2026-12-18)</h3>
+<p>The canonical section is frames, and its <code>.Header Cell</code> / <code>.Body Cell</code> are private, so other files
+could only hand-build tables. The v6 library now publishes a row-based cell set built from the
+canonical parts (page <code>↪ Table</code>, section <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13808-12353">Table — Components (Publish)</a>):</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// importComponentSetByKeyAsync / importComponentByKeyAsync</span>
+<span class="nx">Table</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">Cell</span><span class="w">        </span><span class="mf">7</span><span class="nx">da89efbd5c77a5f7ff47cdc8d6bd1b8dad0dbec</span><span class="w">   </span><span class="c1">// set</span>
+<span class="nx">Table</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">Header</span><span class="w"> </span><span class="nx">Row</span><span class="w">  </span><span class="mf">22</span><span class="nx">ab7a0ddf2f3492e7555b136aa738330add8cab</span><span class="w">   </span><span class="c1">// component</span>
+<span class="nx">Table</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">Row</span><span class="w">         </span><span class="mf">19731</span><span class="nx">fd0b2466b7e0dafe9d02620042e5c936c8b</span><span class="w">   </span><span class="c1">// component</span>
+<span class="nx">Table</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">Example</span><span class="w">     </span><span class="mf">31</span><span class="nx">f7f752ec663267c60999391b7cebb09563f9ca</span><span class="w">   </span><span class="c1">// card: header + 3 rows + Pagination</span>
+</code></pre></div>
+
+<ul>
+<li><code>Table / Cell</code> <code>Type</code> = Header · Header Sortable · Text · Link · Two Line · Empty · Tag · Action · Checkbox.
+  Props: <code>Text</code> (all text types; Empty = "/"), <code>Sub Text</code> (Two Line), <code>Show Separator</code> (headers).</li>
+<li>Rows stay auto-layout frames (header 48, body 78, padding 14/16, gap 8); put cells in them,
+  FIXED width per column, exactly one FILL (identity) column.</li>
+<li><strong>Two Line</strong> = identity cell: name in <code>colorText</code> (black, not a link), item no. below.</li>
+<li><strong>Header separator</strong> (copied from Ant's <code>.Header Cell</code>): 1 × 22 line, <code>Table/headerSplitColor</code>,
+  centred in the 8 gap after each header cell. Turn <code>Show Separator</code> off on the LAST column.</li>
+<li>Tag cell: set the nested Tag's props (Variant / Status / <code>Text#129:13</code> / Icon) on the inner instance.</li>
+<li>A row action with several icons (view / download / copy, as on dev) stays a hand-built cell;
+  <code>Type=Action</code> is the single ellipsis.</li>
+<li><strong>Not the Ant <code>Table Column</code> set</strong> (key <code>1e1f8289…</code>): it is column-based, one line per cell, header
+  14 Bold, row lines drift between columns, no two-line identity and no multi-icon action. Compared
+  side by side on 2026-12-18 (Supplier Portal, section <em>Table Compare</em>); Marco chose <code>Table / Cell</code>.
+Copy a frame from there. <strong>Never hand-build a table.</strong></li>
+</ul>
 <h3 id="the-anatomy-fixed-do-not-re-invent">The anatomy (fixed — do not re-invent)</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">Content</span><span class="w"> </span><span class="n">wrapper</span><span class="w">   </span><span class="n">VERTICAL</span><span class="w"> </span><span class="err">·</span><span class="w"> </span><span class="n">padding</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="err">·</span><span class="w"> </span><span class="n">gap</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="err">·</span><span class="w"> </span><span class="n">fill</span><span class="w"> </span><span class="n">colorBgLayout</span>
 <span class="err">├──</span><span class="w"> </span><span class="n">Toolbar</span><span class="w"> </span><span class="n">Row</span><span class="w">     </span><span class="n">HORIZONTAL</span><span class="w"> </span><span class="err">·</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="err">·</span><span class="w"> </span><span class="n">gap</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="err">·</span><span class="w"> </span><span class="p">[</span><span class="n">title</span><span class="w"> </span><span class="n">group</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="n">Search</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="n">FILL</span><span class="w"> </span><span class="n">spacer</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="n">primary</span><span class="w"> </span><span class="n">CTA</span><span class="p">]</span>
@@ -942,13 +968,18 @@ Removing or adding a column then re-flows automatically. <strong>Never hand-redi
 <tbody>
 <tr>
 <td>Column header</td>
-<td>Small/Strong 12</td>
-<td><code>colorTextTertiary</code></td>
+<td>Small/Regular 12 (Rule 18 — never Bold) + Ant separator</td>
+<td><code>colorTextSecondary</code></td>
 </tr>
 <tr>
-<td>ID / name that links</td>
+<td>ID that links (Job ID)</td>
 <td>Small/Regular 12</td>
 <td><code>colorLink</code></td>
+</tr>
+<tr>
+<td>Identity name (Two Line top)</td>
+<td>Small/Regular 12</td>
+<td><code>colorText</code></td>
 </tr>
 <tr>
 <td>Supporting value</td>
@@ -1650,7 +1681,8 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <li><strong>Table sub-components:</strong> <code>Table</code> set <code>4659:64170</code> · <code>.Header Cell</code> <code>4650:1171</code> · <code>.Body Cell</code> <code>4650:859</code> · <code>.Sorter</code> <code>4652:2573</code> · <code>.Filter Button</code> <code>4652:2636</code> · <code>.Filter</code> <code>4652:10309</code></li>
 </ul>
 <p><strong>The Figma file always wins over this skill.</strong></p>
-<p>Last synced: <strong>2026-12-17</strong> (v14.17 — Rule 0: inside the DS library file build components from its own LOCAL components, never import its own library keys (publish fails "invalid").)</p>
+<p>Last synced: <strong>2026-12-18</strong> (v14.18 — Rule 11: published row-based table component <code>Table / Cell</code> (+ Header Row / Row / Example) with keys, chosen over the Ant <code>Table Column</code> set; identity name black; header 12 Regular with the Ant column separator, off on the last column.)</p>
+<p>Previous: <strong>2026-12-17</strong> (v14.17 — Rule 0: inside the DS library file build components from its own LOCAL components, never import its own library keys (publish fails "invalid").)</p>
 <p>Previous: <strong>2026-12-17</strong> (v14.16 — Rule 10: top bar default is <code>Bell = Off (Dev)</code> (matches dev, no bell); the bell is kept as <code>Bell = On (Proposal)</code> for proposal boards only — replaces v14.15's bell-on default.)</p>
 <p>Previous: <strong>2026-12-17</strong> (v14.15 — Rule 10: the top bar gets a notification bell (ON by default, count Badge when unread, opens a 400-wide notification Popover) — decided by Marco, not on dev yet.)</p>
 <p>Previous: <strong>2026-12-17</strong> (v14.14 — Rule 10: new top bar <a href="https://www.figma.com/design/T9HItYJ1nxXEJPiVF5xdxM/Ant-Design-System---v6--QMAS-?node-id=13792-9546">Top bar latest · dev 2026-12</a> matching dev (Analytics, Help Center, Back to Admin, Invite &amp; Earn, token pill with plan Tag, user); dev has no chat / bell / settings. Rule 11: empty values are a slash <code>/</code>, not an em dash, in tables and detail fields.)</p>
@@ -1669,7 +1701,7 @@ If any answer is "no", <strong>fix the code first, then return</strong>.</p>
 <p>Previous: <strong>2026-07-02</strong> (v14.1 — added verified library component keys for the App Shell: Header "Top bar latest" <code>55828f969e61169f99efe12c8ac9ee29ae591d93</code>, Sider "side bar latest" <code>b699ab5db58bef618d8b213738d61e9409962b69</code>. Both are plain COMPONENTs → use <code>importComponentByKeyAsync</code>, not the ComponentSet variant. Keys confirmed working while building the Product Screening Figma file. Rule 10 plugin snippet updated from node-ID lookup to direct key import. No rule changes otherwise.)</p>
 <p>Previous: <strong>2026-06-23</strong> (v14 — added MANDATORY RULE 10: App Shell. Every QMAS page must wrap content in <code>&lt;Layout&gt;</code> with Header (node <code>10754:29155</code>) + Left-Nav <code>&lt;Sider width={64}&gt;</code> (node <code>10754:29156</code>); exceptions limited to login / auth pages, and overlays (Modal / Drawer / Popover) leave the shell mounted underneath. Documents the Brand layer (navy-400 <code>#1950AE</code>, text-600 <code>#232B3A</code>, navy-100 <code>#E5ECF6</code>, Body/Body 1/3 Roboto 16/19 + 12/16) which lives ABOVE the Ant Design QMAS token layer — not previously documented in v12 / v13. Full reference React (<code>PageShell</code>, <code>QmasTopBar</code>, <code>QmasLeftNav</code>) added to <code>references/components.md</code>. Final checklist expanded 14 → 17 items. Rules 0–9 unchanged.)</p>
   </article>
-  <div class="footer">QMAS Design System · auto-generated from <code>files14.17/SKILL-v14.17-final.md</code></div>
+  <div class="footer">QMAS Design System · auto-generated from <code>files14.18/SKILL-v14.18-final.md</code></div>
 </div>
 </body>
 </html>
